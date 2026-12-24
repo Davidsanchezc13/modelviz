@@ -87,6 +87,7 @@ class LiveDashboard:
         self._note = ""
         self._tunnel = None
         self.public_url: str | None = None
+        self._arch_page: str | None = None
 
     # -- server ------------------------------------------------------
     def start(self) -> str:
@@ -98,6 +99,7 @@ class LiveDashboard:
         if self._server is not None:
             return self.url
         tracer = self.tracer
+        dashboard = self
 
         class _Handler(BaseHTTPRequestHandler):
             def log_message(self, *a):
@@ -117,6 +119,9 @@ class LiveDashboard:
                                "application/json")
                 elif self.path in ("/", "/index.html"):
                     self._send(_live_page(tracer).encode("utf-8"),
+                               "text/html; charset=utf-8")
+                elif self.path == "/arch":
+                    self._send(dashboard.arch_page().encode("utf-8"),
                                "text/html; charset=utf-8")
                 elif self.path == "/health":
                     self._send(b'{"ok": true}', "application/json")
@@ -145,6 +150,26 @@ class LiveDashboard:
             return self.start()
         host = self.host if self.host != "0.0.0.0" else "127.0.0.1"
         return f"http://{host}:{self.port}/"
+
+    def arch_page(self) -> str:
+        """Full interactive architecture page, built once and cached.
+
+        Same page as :func:`visualize_html`: double-click composite
+        blocks, weight histograms, tensor visualizer with per-layer
+        outputs. Built from the tracer's probe batch when tracked.
+        """
+        if self._arch_page is None:
+            from .html import HtmlReport
+
+            try:
+                self._arch_page = HtmlReport(
+                    self.tracer.model,
+                    example_inputs=self.tracer.probe_inputs).build()
+            except Exception as e:
+                self._arch_page = (
+                    "<html><body><p>architecture unavailable: "
+                    f"{e}</p></body></html>")
+        return self._arch_page
 
     def serve(self, public: bool = False) -> str:
         """Start serving; with ``public=True`` also open an ngrok tunnel.
@@ -208,6 +233,10 @@ def _live_page(tracer) -> str:
 <h2 style="margin:4px 0">__TITLE__ <span id="live-dot"
 style="color:#16a34a;font-size:14px">● live</span></h2>
 <p style="color:#475569;margin:4px 0" id="status">connecting…</p>
+<div style="margin:6px 0"><a href="arch" target="_blank"
+style="display:inline-block;background:#0f172a;color:white;font-size:13px;
+font-weight:bold;border-radius:10px;padding:8px 16px;text-decoration:none">
+Open model architecture (blocks, histograms, tensor visualizer)</a></div>
 <div id="config" style="display:flex;flex-wrap:wrap;gap:12px"></div>
 </div>
 <div style="padding:12px 20px"><h3 style="margin:4px 0">Loss and eval</h3></div>

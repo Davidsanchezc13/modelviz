@@ -83,6 +83,26 @@ def test_live_dashboard_serves_snapshot():
     tr.detach()
 
 
+def test_arch_route_serves_interactive_graph():
+    import urllib.request
+
+    model = _tiny_cnn()
+    tr = TrainingTracer(model)
+    tr.track_activations(torch.randn(2, 3, 8, 8), every_n_steps=10)
+    dash = LiveDashboard(tr, port=0)
+    try:
+        dash.start()
+        with urllib.request.urlopen(dash.url + "arch", timeout=60) as r:
+            page = r.read().decode("utf-8")
+        assert "Tensor visualizer" in page  # probe batch -> per-layer cards
+        assert "dblclick" in page
+        # index links to it
+        with urllib.request.urlopen(dash.url, timeout=10) as r:
+            assert 'href="arch"' in r.read().decode("utf-8")
+    finally:
+        dash.stop()
+
+
 def test_busy_port_falls_back_to_ephemeral(monkeypatch):
     import urllib.request
 

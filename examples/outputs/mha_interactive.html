@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>MultiheadAttention — modelviz</title></head>
+<body style="margin:0;background:#f8fafc;font-family:sans-serif">
+<div style="padding:12px 20px">
+<h2 style="margin:4px 0">MultiheadAttention — modelviz</h2>
+<p style="color:#475569;margin:4px 0">Double-click a ⧉ block to open its inner workings below the graph (theory-style for built-in layers, auto-traced for custom blocks); double-click again to collapse. Drag the zoom slider to inspect dense graphs in detail; the canvas grows with the graph and scrolls.</p>
+<button id="expAll">Expand all</button>
+<button id="colAll">Collapse all</button>
+<label style="margin-left:16px;color:#475569">Zoom
+<input type="range" id="zoom" min="0.4" max="2.5" step="0.05" value="1"
+style="vertical-align:middle;width:180px"></label>
+<span id="zoomVal">100%</span>
+</div>
+<div style="overflow:auto;max-height:82vh;border:1px solid #e2e8f0">
+<svg width="1000" height="700" viewBox="0 0 1000 700" style="background:white;max-width:none">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4"
+orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#334155"
+stroke-width="1.5"/></marker></defs>
+<g id="zoomRoot">
+<g class="node" ><rect x="395" y="63" width="210" height="52" rx="8" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/><text x="500" y="85" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Input</text><text x="500" y="102" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">placeholder</text></g>
+<g class="node block" data-nid="top" ><title>Double-click to see inside</title><rect x="390" y="319" width="220" height="62" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="500" y="344" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">⧉ MultiheadAttention</text><text x="500" y="364" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#92400e">double-click to expand</text></g>
+<g class="node" ><rect x="395" y="585" width="210" height="52" rx="8" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/><text x="500" y="607" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Output</text><text x="500" y="624" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">output</text></g>
+<line class="e-col" x1="500" y1="115" x2="500" y2="319" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" data-nid="top"/>
+<line class="e-col" x1="500" y1="381" x2="500" y2="585" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" data-nid="top"/>
+<g class="dock" data-kind="mha" data-parent="top" data-bottom="1646" style="display:none" transform="translate(30,710)">
+<rect x="0" y="0" width="940" height="926" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="470" y="20" text-anchor="middle" font-size="14" font-weight="bold" font-family="sans-serif" fill="#0f172a">Multi-Head Attention (schematic) — 4 heads (d=32, d_k=8), following input x</text>
+<text x="470" y="38" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">(shown with Q=K=V=x; K,V may differ in cross-attention)</text>
+<rect x="370" y="48" width="200" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="470.0" y="69.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">x</text>
+<text x="470.0" y="86.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">[B,T,<tspan baseline-shift="sub" font-size="9">d]</tspan></text>
+<line x1="470" y1="94" x2="146.0" y2="140" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="94" x2="362.0" y2="140" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="94" x2="578.0" y2="140" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="94" x2="794.0" y2="140" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="46" y="140" width="200" height="300" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<text x="146" y="158" text-anchor="middle" font-size="12" font-weight="bold" font-family="sans-serif" fill="#0f172a">Head 0</text>
+<text x="146.0" y="172" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#64748b">d<tspan baseline-shift="sub" font-size="9">k=8</tspan></text>
+<rect x="54.0" y="180" width="56" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="82.0" y="197.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">Q</text>
+<text x="82.0" y="214.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">×W<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="146.0" y1="140" x2="82.0" y2="180" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="116.0" y="180" width="56" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="144.0" y="197.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">K</text>
+<text x="144.0" y="214.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">×W<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="146.0" y1="140" x2="144.0" y2="180" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="178.0" y="180" width="56" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="206.0" y="197.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">V</text>
+<text x="206.0" y="214.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">×W<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="146.0" y1="140" x2="206.0" y2="180" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="71.0" y="234" width="150" height="40" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="146.0" y="252.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">scores</text>
+<text x="146.0" y="269.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">QKᵀ/√d<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="82.0" y1="218" x2="82.0" y2="234" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="144.0" y1="218" x2="144.0" y2="234" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="71.0" y="290" width="150" height="40" rx="8" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.5"/>
+<text x="146.0" y="308.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">softmax</text>
+<line x1="146.0" y1="274" x2="146.0" y2="290" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="71.0" y="346" width="150" height="40" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+<text x="146.0" y="364.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">× V</text>
+<line x1="146.0" y1="330" x2="146.0" y2="346" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="214.0" y1="218" x2="236.0" y2="218" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="236.0" y1="218" x2="236.0" y2="366" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="236.0" y1="366" x2="221.0" y2="366" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="146" y="422" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">z_0 [B,T,d_k]</text>
+<line x1="221.0" y1="380" x2="246.0" y2="380" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="262" y="140" width="200" height="300" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<text x="362" y="158" text-anchor="middle" font-size="12" font-weight="bold" font-family="sans-serif" fill="#0f172a">Head 1</text>
+<text x="362.0" y="172" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#64748b">d<tspan baseline-shift="sub" font-size="9">k=8</tspan></text>
+<rect x="270.0" y="180" width="56" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="298.0" y="197.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">Q</text>
+<text x="298.0" y="214.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">×W<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="362.0" y1="140" x2="298.0" y2="180" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="332.0" y="180" width="56" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="360.0" y="197.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">K</text>
+<text x="360.0" y="214.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">×W<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="362.0" y1="140" x2="360.0" y2="180" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="394.0" y="180" width="56" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="422.0" y="197.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">V</text>
+<text x="422.0" y="214.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">×W<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="362.0" y1="140" x2="422.0" y2="180" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="287.0" y="234" width="150" height="40" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="362.0" y="252.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">scores</text>
+<text x="362.0" y="269.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">QKᵀ/√d<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="298.0" y1="218" x2="298.0" y2="234" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="360.0" y1="218" x2="360.0" y2="234" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="287.0" y="290" width="150" height="40" rx="8" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.5"/>
+<text x="362.0" y="308.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">softmax</text>
+<line x1="362.0" y1="274" x2="362.0" y2="290" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="287.0" y="346" width="150" height="40" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+<text x="362.0" y="364.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">× V</text>
+<line x1="362.0" y1="330" x2="362.0" y2="346" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="430.0" y1="218" x2="452.0" y2="218" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="452.0" y1="218" x2="452.0" y2="366" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="452.0" y1="366" x2="437.0" y2="366" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="362" y="422" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">z_1 [B,T,d_k]</text>
+<line x1="437.0" y1="380" x2="462.0" y2="380" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="478" y="140" width="200" height="300" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<text x="578" y="158" text-anchor="middle" font-size="12" font-weight="bold" font-family="sans-serif" fill="#0f172a">Head 2</text>
+<text x="578.0" y="172" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#64748b">d<tspan baseline-shift="sub" font-size="9">k=8</tspan></text>
+<rect x="486.0" y="180" width="56" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="514.0" y="197.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">Q</text>
+<text x="514.0" y="214.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">×W<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="578.0" y1="140" x2="514.0" y2="180" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="548.0" y="180" width="56" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="576.0" y="197.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">K</text>
+<text x="576.0" y="214.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">×W<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="578.0" y1="140" x2="576.0" y2="180" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="610.0" y="180" width="56" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="638.0" y="197.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">V</text>
+<text x="638.0" y="214.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">×W<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="578.0" y1="140" x2="638.0" y2="180" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="503.0" y="234" width="150" height="40" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="578.0" y="252.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">scores</text>
+<text x="578.0" y="269.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">QKᵀ/√d<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="514.0" y1="218" x2="514.0" y2="234" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="576.0" y1="218" x2="576.0" y2="234" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="503.0" y="290" width="150" height="40" rx="8" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.5"/>
+<text x="578.0" y="308.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">softmax</text>
+<line x1="578.0" y1="274" x2="578.0" y2="290" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="503.0" y="346" width="150" height="40" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+<text x="578.0" y="364.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">× V</text>
+<line x1="578.0" y1="330" x2="578.0" y2="346" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="646.0" y1="218" x2="668.0" y2="218" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="668.0" y1="218" x2="668.0" y2="366" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="668.0" y1="366" x2="653.0" y2="366" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="578" y="422" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">z_2 [B,T,d_k]</text>
+<line x1="653.0" y1="380" x2="678.0" y2="380" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="694" y="140" width="200" height="300" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<text x="794" y="158" text-anchor="middle" font-size="12" font-weight="bold" font-family="sans-serif" fill="#0f172a">Head 3</text>
+<text x="794.0" y="172" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#64748b">d<tspan baseline-shift="sub" font-size="9">k=8</tspan></text>
+<rect x="702.0" y="180" width="56" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="730.0" y="197.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">Q</text>
+<text x="730.0" y="214.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">×W<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="794.0" y1="140" x2="730.0" y2="180" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="764.0" y="180" width="56" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="792.0" y="197.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">K</text>
+<text x="792.0" y="214.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">×W<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="794.0" y1="140" x2="792.0" y2="180" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="826.0" y="180" width="56" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="854.0" y="197.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">V</text>
+<text x="854.0" y="214.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">×W<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="794.0" y1="140" x2="854.0" y2="180" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="719.0" y="234" width="150" height="40" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="794.0" y="252.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">scores</text>
+<text x="794.0" y="269.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">QKᵀ/√d<tspan baseline-shift="sub" font-size="9"></tspan></text>
+<line x1="730.0" y1="218" x2="730.0" y2="234" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="792.0" y1="218" x2="792.0" y2="234" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="719.0" y="290" width="150" height="40" rx="8" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.5"/>
+<text x="794.0" y="308.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">softmax</text>
+<line x1="794.0" y1="274" x2="794.0" y2="290" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="719.0" y="346" width="150" height="40" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+<text x="794.0" y="364.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">× V</text>
+<line x1="794.0" y1="330" x2="794.0" y2="346" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="862.0" y1="218" x2="884.0" y2="218" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="884.0" y1="218" x2="884.0" y2="366" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="884.0" y1="366" x2="869.0" y2="366" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="794" y="422" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">z_3 [B,T,d_k]</text>
+<line x1="869.0" y1="380" x2="894.0" y2="380" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="918.0" y1="380" x2="918.0" y2="808" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="246.0" y1="380" x2="918.0" y2="380" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="462.0" y1="380" x2="918.0" y2="380" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="678.0" y1="380" x2="918.0" y2="380" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="894.0" y1="380" x2="918.0" y2="380" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="270" y="784" width="400" height="48" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="470.0" y="806.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">Concat heads + Linear out</text>
+<text x="470.0" y="823.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#0f172a">[B,T,<tspan baseline-shift="sub" font-size="9">d]</tspan></text>
+<line x1="918.0" y1="808" x2="670" y2="808" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="832" x2="470" y2="862" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="470" y="876" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#64748b">output [B,T,d]</text>
+</g>
+<line class="e-exp" data-parent="top" x1="500" y1="115" x2="500" y2="758" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" style="display:none"/>
+<line class="e-exp" data-parent="top" x1="500" y1="1572" x2="500" y2="585" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" style="display:none"/>
+</g>
+</svg>
+</div>
+<div style="padding:12px 20px">
+<h3 style="margin:4px 0">Weight distribution per block</h3>
+<p style="color:#475569;margin:4px 0">One histogram of weight values per
+block (middle 99% shown, outliers folded into the edge bins), with the
+weight mean ± std and RMS. Hover a bar for its count.</p>
+</div>
+<div style="padding:0 20px 20px 20px">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">Input</div><p style="font-size:11px;color:#64748b">no params</p></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">MultiheadAttention</div><svg width="220" height="66" viewBox="0 0 220 66"><rect class="hbar" x="1.0" y="32" width="7.2" height="28" fill="#334155"><title>163 weights</title></rect><rect class="hbar" x="10.2" y="34" width="7.2" height="26" fill="#334155"><title>153 weights</title></rect><rect class="hbar" x="19.3" y="36" width="7.2" height="24" fill="#334155"><title>144 weights</title></rect><rect class="hbar" x="28.5" y="28" width="7.2" height="32" fill="#334155"><title>187 weights</title></rect><rect class="hbar" x="37.7" y="34" width="7.2" height="26" fill="#334155"><title>155 weights</title></rect><rect class="hbar" x="46.8" y="32" width="7.2" height="28" fill="#334155"><title>163 weights</title></rect><rect class="hbar" x="56.0" y="36" width="7.2" height="24" fill="#334155"><title>144 weights</title></rect><rect class="hbar" x="65.2" y="31" width="7.2" height="29" fill="#334155"><title>172 weights</title></rect><rect class="hbar" x="74.3" y="29" width="7.2" height="31" fill="#334155"><title>183 weights</title></rect><rect class="hbar" x="83.5" y="30" width="7.2" height="30" fill="#334155"><title>180 weights</title></rect><rect class="hbar" x="92.7" y="28" width="7.2" height="32" fill="#334155"><title>191 weights</title></rect><rect class="hbar" x="101.8" y="32" width="7.2" height="28" fill="#334155"><title>168 weights</title></rect><rect class="hbar" x="111.0" y="8" width="7.2" height="52" fill="#334155"><title>308 weights</title></rect><rect class="hbar" x="120.2" y="29" width="7.2" height="31" fill="#334155"><title>183 weights</title></rect><rect class="hbar" x="129.3" y="31" width="7.2" height="29" fill="#334155"><title>174 weights</title></rect><rect class="hbar" x="138.5" y="30" width="7.2" height="30" fill="#334155"><title>177 weights</title></rect><rect class="hbar" x="147.7" y="30" width="7.2" height="30" fill="#334155"><title>180 weights</title></rect><rect class="hbar" x="156.8" y="28" width="7.2" height="32" fill="#334155"><title>188 weights</title></rect><rect class="hbar" x="166.0" y="32" width="7.2" height="28" fill="#334155"><title>163 weights</title></rect><rect class="hbar" x="175.2" y="27" width="7.2" height="33" fill="#334155"><title>195 weights</title></rect><rect class="hbar" x="184.3" y="28" width="7.2" height="32" fill="#334155"><title>190 weights</title></rect><rect class="hbar" x="193.5" y="27" width="7.2" height="33" fill="#334155"><title>198 weights</title></rect><rect class="hbar" x="202.7" y="40" width="7.2" height="20" fill="#334155"><title>119 weights</title></rect><rect class="hbar" x="211.8" y="35" width="7.2" height="25" fill="#334155"><title>146 weights</title></rect><line x1="0" y1="60" x2="220" y2="60" stroke="#94a3b8" stroke-width="1"/></svg><div style="font-size:11px;color:#475569">avg 0.0022 ± 0.12 · rms 0.12</div><div style="font-size:11px;color:#94a3b8">range [-0.21, 0.21] · n=4,224</div></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">Output</div><p style="font-size:11px;color:#64748b">no params</p></div>
+</div>
+</div>
+<div style="padding:12px 20px">
+<h3 style="margin:4px 0">Tensor visualizer: model input</h3>
+<p style="color:#475569;margin:4px 0">The input tensor the graph was traced
+with, followed by one card per layer output from the same probe pass.
+Click a cube to fix that slice and see the next dimension; the last
+two dimensions render as a heatmap of the tensor scalars (blue = negative,
+red = positive). Large tensors are average-pooled for display.</p>
+</div>
+<div style="padding:0 20px 20px 20px">
+<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">input[0] [2 × 4 × 32] · torch.float32</div><div style="font-size:11px;color:#475569">input[0] dim 0: 2 slices</div><div style="display:flex;flex-wrap:wrap;gap:10px"><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav1')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[0]</div></div><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav2')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[1]</div></div></div><div id="tnav1" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">input[0][0] [4 × 32] → heatmap (pooled 4×32, range [-3, 2.7])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAAA+FJREFUeJztnUlI1GEYxmdMzTUt0KbBsrRco6TFIqtDSCQJLV6CiqhbF4OIFkLJDh2jMgrqVEkU0WJKhwKjDtmCS9KiZmQuZeTkOuOojBPj4ft4ukfQ8/wO8jz/d8b5z/yYub18zmAwGHSI/5rw0J/R+mq4GJwRgQ8a7DPZn7wIZj2x2dDTe+ts+dIOs0BuPvTO2SugD07EmZwYOQqzXu8cfKx3+tanKXY+hFnVyDbomxd/hh4zMWxyydERmO0r3Qh9u/uNye1OfK+ZU++hB/743KJ9HpMjWxtgVr3wGP6vpF8mZ729BrMPy/ZDn+fohl7btczk3d2nYBZ7oMIRBlfEf4kkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEzC9a+KtvgsXu/afh57TctbkjtQdMLtTFwX9tMuuhnjW7YTZnMZH0EeWb4B+vdpvcmUeru64U3LxxqN8JrfF4WpLUVIb9MT7l6AHCktMPlK2HmaFU7XQByPSbB7B9+qYibXsfir0C6vemjzZ3w8zv9sJfWA81mRf1lqYefx2FuJeQxa+ruuKfZ2la/Cm9E3mQD/XBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBDhDRwbVf7Snq4Rwh3+Dntz50uTK4b0wmz8X1z1y5/40eSyAeyTlZzqh3yn9AX1oVorJbf50mBW0VkIfzbErNhWP8ZSXE1u/Qo/2D0K/9d0+d5frOcw88bjq4u5rNDnMh59Ta2ox9Ox3VdAdEZEmBqNiYNR0/CL0gav1Jm/qvwGzvjRcJ3I110APeu3JO5MeeypNiITD5/RNZkA/1wRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgySxrMqOXT8DF1+vLoa9+WmZyuNsNs/rMg9BrngVMzs/D1ZCimDron2JXQm/pSTR5icueFhNiIjADekG7PSHGl5EPs5vdBdBLFrdA/zCeaXJeWBPMbnfhSS45C8ZMzojogJk3PAH6g2a75vPnCtGWuGcwG4ifDz1mwq7gJH6yKzMhhl68gh7cdwh6QvMTWwL28w8RveekvskM6OeaAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZZU3mX9+EcPxVfgMcftTyw4kCOAAAAABJRU5ErkJggg==" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div><div id="tnav2" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">input[0][1] [4 × 32] → heatmap (pooled 4×32, range [-2.3, 3])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAAA+RJREFUeJztnclLVWEYxu/k3C3NsjSv5pSFlKgpDVKBVgRBRAuDWtimhGhwE23atGzRqgh3DZCLoEBoIopcFI1WltpgZk43LaubekvNe+Jsvo/nD4ig5/ktLu9zHuEczs97dy+f13EcxyP+awLux6+W03AxmrscclLXAzO3Lj0MXaXvEf7t1z4zd2RugS5/qhPyYGIh5MzJD2Z+Ml0OXdas75AXTb639/w+CJ1vPAJ5oKgGcttwjpl7BvB/vLrkJ+TU+HEzx3unoMsOP4Tsj4xCdqJjZj7YvQe6hh0+yHGN2818qe4WdPPT4yA/ezoCuXxlhplXFeJ7qixO8+CdxH+JJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBPgdXehoueOw8WRtTsht7wuMvNe5wx0ncV1kCemE8wc8MWgK4i9hjwUlwe5N5Jm5jXJbdAF2+9Abi9rsPfx4n1SA7gqkjGK950ILjBzyo8wdOF5uCJ08X6WmQ+U4lpMh78Mcumve5DjI5/NfHsTvuPaK4cgPyvcbeY8Tzd0cwZfQu7P2wA5zrHrOz3RbOhqViTpm8yAfq4JkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJJZ1mR6u9/CxeBPu97h8iUpZGa/dwa6WVPfIA/5c82c4puA7uWXRZAL536FnP/DrsbcnN4IXXVaO+QRv11fyZrsge6VZwXk4Ugi5M0prWbuSymB7mrbXMgHcq+bOdCNz/Cmai/kJffwVB5vyK4BxZKC0PmG7Mk5LuHybWa+8MC+Q5f6Kntyjkvzc7u25LK1zJ4uc/52KnQn9mlNhgL9XBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMQcD+a7ubAxWNFeJJLyPlo5rEbN6Dr2NUEeXV/s5ljybOha3qxBXJ/KB3ywqJ59sHGHOiuD5VCrg3ZE2LCCXgqzbLfeHpMQhqulST22bWaaG4FdI3OSciPg/vNvKTCrua4LJ7AtZnBdfWQ24bte90auwydZwbXjTLf2dWdI84n6LoarkFef8qu7rgUPDxr5pLio3gffZM50M81AZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyy2ky//ohhOev8gfuZtPt5UgJzwAAAABJRU5ErkJggg==" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">input[1] [2 × 4 × 32] · torch.float32</div><div style="font-size:11px;color:#475569">input[1] dim 0: 2 slices</div><div style="display:flex;flex-wrap:wrap;gap:10px"><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav3')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[0]</div></div><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav4')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[1]</div></div></div><div id="tnav3" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">input[1][0] [4 × 32] → heatmap (pooled 4×32, range [-3.2, 2.7])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAAA9pJREFUeJztndtLk3EcxjfT6Zaa5gGWp7RYmaaEWEkQCEXeFFF0QAiiICSKECIkgkDICMKKugi6MoIKpCjwpoKSQq2wUjPNUirL7Oihlk7n3pgXv5dH8B/weT4X43nerxvv9nG7+/JzWpZlOcScJjL88Kx7CC6+HkiAvjviuskvUjfDLNk1DP3beJLJxa1nYebMWAK9OWUb9PeDMSaXx96F2aeUYuh9Iykm+xIGYBYdGoPuulwN3X/wlMlprfUwu5dTCT0jfsTk3PY6mP3zrYbuaW+EHhqz72N4/U6YBSI90Bd1PTA52P8RZjd9NdAL0vEzj3IGTa69ZucwV6u9jgi4IuYkkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBksyyJvN7fD5cXOEdhe6fyjE5EJx+iiFt9BX08YVrTR560Qmz0XX7oZd8ugXdlbbF5HlvemGWOePGU+NSTR4I2fcXZnAiGXpiRS30xT+em/wyvwJmm7ovQX/qO2Byy3L820z3IPTIXFzlqR/eaHL62ATMihuOQA+47RWhE05c69nl/Qs9r+kC9BtZJ00+v/0xzBwOrclQoJ9rAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAqZ3XpZd3AEX3UfttYswMf6fJnf/stc5pknfANUbYZ9ME1++B2ahEJ6CEvTEQ18W6pz1pJY2ZxH0pdEfTPa9vY2vm+SFfrqrDPqxwmjHbLzJx3vOjPhicvefLJgt+vwQuuXGdSNPtH0aU3YcrtQEt+6D3ui339/RxHf4OgH83JqKqqD7++08Nc818y3pm8yAfq4JkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJJZ1mRGq67Axd4xXF/JW2D/L+zrOwOzyg77tJUw5woaTA4mpcEspQdPOplMxnnUpN9+bpQHZn/Go6Df/77c5NJcnE1YuAbzqKYF+uGSJJNjDuEKTU813mOZ+6XJK2MDMGtI2Au91NMMfeSr0+T0J3Uwq3Udh16Zecfktkn7FJowhUMd0D8E1kBflW2fNtPwDWfhO9Q3mQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJsBpWZZ95IlwzEX+A0csw2eZPPglAAAAAElFTkSuQmCC" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div><div id="tnav4" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">input[1][1] [4 × 32] → heatmap (pooled 4×32, range [-2.2, 2.5])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAAA+ZJREFUeJztnUtIlGEYhWcam1RGU8HLmFSKmmI3QboYZpFdxKJoESVtWtROCbMLLdJqlVQQQdCFoEjdGFYEkhRSlgRldNFQKMnQzMpbaupcnJgW389pH4HnPAs5539x5nce59+9fPZAIBCwiRlNSPDHtYfoOXdhH/RRX7jJI1NhMGt+bYd+LOWuyf2J2TCL62+D/jE2F3rq18cmN4XvgFle0yHoE9+GrPfZfw5m6d0NeP/uTOjhT+pN9q0qgFnD+HroK91d1vt44mA2x+GF/qgtGnqJ84rJA2n4tzq9v6D7QkJN/uBPhVmWtxX6jc950GMiLQcZCSN4/xlRtllwRcxIJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkAe3AXqq/j9V8X/dBfjC8z2RXqgZnX74D+ssPqORn4Omt+3oNe2V4EvWL6pMmfNh2EWWtPAvQ7dR9Mrt71Cmbf3db9BjlyGVd7Nm6Zb3JxSC3MvC+fQ69dcsHk2KhpmCVHD0P/MhoJ3e0aNXnRYDPMJiNw5cZx/5bJp1xnYHZ8Ha4XTTld0Hunk0z2+P9sPhnyslz6JjOgxzUBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDLLmkx1M54mkx/fDr2xJ8vkzfPewSxgx/+TT74FJj9stU5ICXI42TppJkh5ywbo2dlRJu+ZiyfCjEfEQx+c7TbZPdYJs7Ae7OOteBpLRcRZk/cWwsiW7nkD3VN91eTIrVthVtW9E/pRdw3+brR1j40ePLXmdn0P9OtFLSafaN8Gs8lJH/TS7bieE2KzTrWJGu2FWczyfH2TGdDjmgBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmWVNZriqBC76C3dDb7NnmxzhnIBZ+sBT6F2nz5ucVn4AZjd9xdCHRvB0lpKRSpMd8daKSZBnC/ZBXzHxyORGG+66vO3EU2xyl+Ia0OIwa43m4pM0mFUkWae6BJlIXGRyb3g6zDp+4IkwYXmZ0ENfWSs3OT78nBwtjdDHCqzP5kEfnoZTV/MeellpCvTVHZdMvh1fBrO9a+36JjOgxzUBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDLLmsz/vglh+6f8BjEy3MZuQInZAAAAAElFTkSuQmCC" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">input[2] [2 × 4 × 32] · torch.float32</div><div style="font-size:11px;color:#475569">input[2] dim 0: 2 slices</div><div style="display:flex;flex-wrap:wrap;gap:10px"><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav5')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[0]</div></div><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav6')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[1]</div></div></div><div id="tnav5" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">input[2][0] [4 × 32] → heatmap (pooled 4×32, range [-2.4, 2.5])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAAA+NJREFUeJztnUtIVHEYxWcsZ3xkmlJGZg8yAysnQ4okopelYbaoIAuiciFCZEiLiAp6QUURvRdRQSS0CFFpekARLawoygoxMZpMs1ArGHWmzBkndPH/c9pH0Dm/hXznHrz3zvy4s/u4zkgkEnGI/5qRQ392numFg+NSYyEX5PjNXF0/CrqcrOFTGPyBKDOvGfsYur5zJyC3V1yDnH56s5lflt6EbmJiD+RM7wEzh/LXQ3e9NQ9yYVYb5EmNdWbe0bQRuuJ9+L+5lfPM7B6TAN1A8RbIEacTcn+0/a5+OOOhe9KeDnld8x4bPPOhixr4CTmYMhlyfJfPhlA/dLErtjmsEfHfIskESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkEOId2oVpKCuDgmwov5Dnni83s21UNXUpMAHLaYKuZ63s80C2LfvjH1XGtpDNhupnHXNkHXcLSpZCDqRlmjutohq57Gq66jAp0QX7Yv9DMtV7sziYdgxydkmxv1+WCrqhuGeS9z0shO2qemtEdFYZq1r39kH13X5g5eAq//w4/rthMSbZrS0N4n9l1nIUevM7y7Bg9yQzo55oASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJmA4VfBNFXegoOLvWWQXXMzzTw+cAe6+kgh5N6SrWb2HWmALnf2RMgnb0+AXFH01cyPVl+F7l3bIOSy+nIzt23ClZo33XidVYNvIScmDJj5dOwh6HxFByF/7ks08+t3uNaztXwE5PTDtZCfdti38oTx9h3Zbly5iTlfZeZP/hj8PC0hyPPyOiHPzLD3mOVuwgs5PHqSGdDPNQGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMsvbZHZf+gEHc2a6Iacl2TfG5PrsOscQ21+thXx4bbuZR3e1QBeKs+scwzy+DzHYYd/s8nHbWej6w9GQ27/HmTnwE087ZdwvyIveX8TLTrdrQAuaL0DXmrMBz9Vww97fjPnQjRwIQq7qzoe85JLNI45fhi4Uwc+TVnPUzB+Kce0n88sDyI2pKyGHI3ZdZ6zrG3QZ06bqSWZAP9cESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMksazL/+iaE46/yG9O2zZj/HjcQAAAAAElFTkSuQmCC" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div><div id="tnav6" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">input[2][1] [4 × 32] → heatmap (pooled 4×32, range [-2.7, 3])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAAA9pJREFUeJztnctLVHEcxefOjM0rH2iZpDVjYhhIVtYu7QVGlkRFRCRBkFAtgv6AWtROija1bFFtIgoqwgoy6EHvKULLLEl6mI/yVZaTzsyN2+J3PZHLCDrns5Dvucfx3pmPd3ZfrmXbtu0R/zV+58do82k4mApnQb6crjNzhh//J2qHT0JOR3ImPdmPSB7knScKIe/bVWDmoH8cunxvL+bOu2YejFZClzn0HnIyEMFr9Ga453l4DbrxyuWQfbevmPnRikPQVdhxyC98CyDfeR4yc/2Cl9C9SsyBHI30mHk07b7OoejcQchNS49D3th92MzX5+yDrm6x3+OFI+K/RJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJsJxdqN2Ng3CwdmUm5BXxA2Yeqd4EXWrCyonD0eYSMzfU9EM3+/EZyMnYPMgZAx/N3FdaDd30d48hpwPuKkmTbyN0pXl43qKxDsg9wZiZw9Y36Ga2umsxDl3la91z/nZPFL53V3UcnuS760QOF2/5zLxsCX5O0Sy8xqst+WbeXobrNzcGcA1oZk4C8vzkAzNbdhq6nIWrdCczoK9rAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkljWZT6334WB/EJ/yMvHpJi/7cqFbE74BOdDx1Mydi7ZBV/AN11Uu9FdBroq+NXO8ZzZ0FTO6IUfsL2bOvX4Kuu/VGyCHh931m19/O6vGzF8SU/AafDchD2XOMnPSwlWXrtEZkHFBxeMpCvVN+oSYlO3Da9zvflZTC/CJPBfX4HrR+uIWyN4JqzHx8i3QrUu2605mQF/XBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJLGsy99rclROHmPUG8rA/z8xje+uhm7tnK+SRWIWZQ/eboDtTfBBybeEzyK9TpWYuDPZCF0p+hdyaKDNz1atj0Nkj+LveafnYh92n5ZxM4vtZXYKrPLZlmXnMDkCXSAch32yfBrkh+6yZL/k2Q/fmAy7VbKp0V3myxz9D155y3+uf1nEaj7jXfH5HG3Th6i26kxnQ1zUBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDLLmsy/vgjh+av8BFl308ZsYRboAAAAAElFTkSuQmCC" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div></div><div style="font-size:13px;font-weight:bold;color:#0f172a;margin:14px 0 8px 0">Per-layer outputs</div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">MultiheadAttention output [2 × 4 × 32] · torch.float32</div><div style="font-size:11px;color:#475569">MultiheadAttention dim 0: 2 slices</div><div style="display:flex;flex-wrap:wrap;gap:10px"><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav7')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[0]</div></div><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav8')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[1]</div></div></div><div id="tnav7" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">MultiheadAttention[0] [4 × 32] → heatmap (pooled 4×32, range [-0.66, 0.63])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAAA81JREFUeJztnctLVHEcxWcaHcd3ajrmI6XMRwhSJpFgGILaKo0WQkFQRCBto03LiAiCoD8hWlRQEJhiYQ9BK8F8gaSSk2iZNj5TR8eZG+PidzuJ/4DnfBZyzv3OHe/w0dl9+Tkty7IcYlcTFfmx/PkVXOyJPQ39RM9dkydPXYFZwPJAP/T6vsk/6pphlv7sHvSZ8zehP+/NNvn6NM42qhugx38fMHkttwRmCwk50H9uZEI/EvhkctCdALOQKxr6k7FjJl/OaIFZ/e1E6O2NHdD9VU0mPx0qglld6Qz0tPAvk++05MOsqX4PdGwOR9+E/Rmy0kIwa6iI2vZ6sQuRZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZJY1maiRL3BxIvsM9KzWLpPHym7BrMb/CPr6yVqTfX9wPSW7qgb6/oVh6NeKfCaHJzfxQYOr0EOp9nt7hu21lwj7/K3Q52tx5WYkrtyxEzGuIPS8THvtZDXeC7OUzDjorr0p0Duni03ufvcNZs1Lj/EX5xeamJNbCqNUt71CEyHscEKf9durSpUHF/77ROn6T2ZAX9cESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMksazLhfDzp5FxMG3TfysaOb7CShSe5/PbYJ7mMjblhVliA6x/ecXv9JsKH1Asm1+Tg6stoUhn0w4tvTF4vOg4zZ8dL6ImuZegD87kmT83i3/nF3E7ofk+FyWvuZJgVH7VPv4lgJafhvYt2Lq/Mw2dMxnudS3MmJyXiM62EYqH75vA5Amu2n3jXCsy0JkOCvq4JkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJJZ1mSCXe/h4tvqB9AT+2+YvLi6dYshpvsF9vqrJntTwjALOfHecFwS9JrxhyYv9Q7CLLt4FN8rNsHk6D5cbZkexJNbohtwzScctk9jOeC1T4uJMBSFJ804LcvkPRa+dvAjPpMzZwn67Lx9Mk1XWz/MLmW0Q09pPGvfN4Un6SQU4Ek6JekB6F/j003etKJhtvXc266IXYckEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkE+C0rH/2QIRjN/IXPMnAFqDrao8AAAAASUVORK5CYII=" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div><div id="tnav8" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">MultiheadAttention[1] [4 × 32] → heatmap (pooled 4×32, range [-0.48, 0.34])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAAA79JREFUeJztnc1L03Ecx/egv83N+TiNZOIcTVJKKUR7NonoEtmhoGt07xB0KPobgqB7x+godAnPdkgsK1GyJJcP2RwGbm7qHn4xD99vb8F/wPf7dZD3e5/Jfttrv90+fL2u67oecaSpqf759X0eHtzzBaFHdjMmr9YkYBb1pqG/+nDC5EfJCZjNhK9AP/nmIXRn7J7NG8swG4/chz6/WDL5Qj9+T0sVH/RUev9tGgK1No/GF2G2XOiA3lOzYK+puA2z51OD0J91voa+lrDvdybTBbO5Rbzmx8GXJv/svwuzXDkE3e+tQG/wb5mcr+Bz+5PHPPhpiCOJJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBOwvz/SPovrLNnkEPSy3zE5X7K5Sn1xA/pgr12T8RV2YNbjxXWc+pFR6DsT4yZ7+/pgdrXlE/TrkYLJ6VA3zHyeMr6OE4X+9MmUyT/GhmH2YPQ39Kyn2eTOpWmYRSLnoBdnP0MvdN8weSWN99OdoTXomReTJjsDt2D2MYWrOzV+qJ54m12NGc69w2Hytu5kBvRzTYAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSzLIm49aF4cFdpx56qLBpshOwp7hUKQSbsP+13xtf3p5yUmWhqRf6WWcJejD23zpIGVddvuydOvRElaibhdlKth16Q2AX+sWbdg1ooBfXfrbKDdDrfHbVp9h6YF2l4IXuxHFdp1ixx9Z0RPH0mGwJT32Jj5w3ed3F9x6L4mdequDrdoSsn/XwAMyqS0u6kwmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZAIkmQBJJkCSCZBkAiSZAEkmQJIJkGQCJJkASSZAkgmQZJY1GW8+e+haTJVALmPy3CauxWy3BaDHGnMmVw6snMQCeFJLrjUOveHPssluqQizjjBeU9emPV0m5+D6ylweT4/pabTXX2XybcrkTBpPrUmfwf+91GNftzazArMTMbuqs88arq8USvazeT+dh9m1y1/xud8WTG5OpHC2l4DeEt6DPrtx3OTTbat4TbqTOdDPNQGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgGSTIAkEyDJBEgyAZJMgCQTIMkESDIBkkyAJBMgyQRIMgFe13XxmBPhOWr8AyRmwaoWD6WUAAAAAElFTkSuQmCC" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div></div>
+</div>
+<script>
+function tnavToggle(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = el.style.display === 'none' ? '' : 'none';
+}
+const expanded = {};
+document.querySelectorAll('g.block').forEach(g => {
+  const nid = g.dataset.nid;
+  expanded[nid] = false;
+  g.style.cursor = 'pointer';
+  g.addEventListener('dblclick', () => setBlock(nid, !expanded[nid]));
+});
+function setBlock(nid, exp) {
+  expanded[nid] = exp;
+  document.querySelectorAll(`[data-parent="${nid}"]`).forEach(el => {
+    el.style.display = exp ? '' : 'none';
+  });
+  document.querySelectorAll(`[data-nid="${nid}"]`).forEach(el => {
+    if (el.classList.contains('block')) el.style.display = exp ? 'none' : '';
+    else el.style.display = exp ? 'none' : '';
+  });
+  refreshHeight();
+}
+const svgEl = document.querySelector('svg');
+const zoomRoot = document.getElementById('zoomRoot');
+const zoomVal = document.getElementById('zoomVal');
+let zoom = 1, baseH = 700;
+const BASE_W = 1000;
+function applyZoom() {
+  zoomRoot.setAttribute('transform', 'scale(' + zoom + ')');
+  svgEl.setAttribute('width', Math.round(BASE_W * zoom));
+  svgEl.setAttribute('height', Math.round(baseH * zoom));
+  svgEl.setAttribute('viewBox', '0 0 ' + BASE_W + ' ' + baseH);
+  zoomVal.textContent = Math.round(zoom * 100) + '%';
+}
+document.getElementById('zoom').oninput = e => {
+  zoom = parseFloat(e.target.value);
+  applyZoom();
+};
+function refreshHeight() {
+  baseH = 700;
+  document.querySelectorAll('g.dock').forEach(g => {
+    if (g.style.display !== 'none') baseH = Math.max(baseH, +g.dataset.bottom);
+  });
+  applyZoom();
+}
+refreshHeight();
+document.getElementById('expAll').onclick = () =>
+  document.querySelectorAll('g.block').forEach(g => setBlock(g.dataset.nid, true));
+document.getElementById('colAll').onclick = () =>
+  document.querySelectorAll('g.block').forEach(g => setBlock(g.dataset.nid, false));
+</script>
+</body></html>

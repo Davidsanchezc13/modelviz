@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+# generated Kaggle push bundles (regenerable, not source)
+examples/kaggle_kernel_test/
+examples/kaggle_code_dataset/

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CustomBranchedNet — modelviz</title></head>
+<body style="margin:0;background:#f8fafc;font-family:sans-serif">
+<div style="padding:12px 20px">
+<h2 style="margin:4px 0">CustomBranchedNet — modelviz</h2>
+<p style="color:#475569;margin:4px 0">Double-click a ⧉ block to open its inner workings below the graph (theory-style for built-in layers, auto-traced for custom blocks); double-click again to collapse. Drag the zoom slider to inspect dense graphs in detail; the canvas grows with the graph and scrolls.</p>
+<button id="expAll">Expand all</button>
+<button id="colAll">Collapse all</button>
+<label style="margin-left:16px;color:#475569">Zoom
+<input type="range" id="zoom" min="0.4" max="2.5" step="0.05" value="1"
+style="vertical-align:middle;width:180px"></label>
+<span id="zoomVal">100%</span>
+</div>
+<div style="overflow:auto;max-height:82vh;border:1px solid #e2e8f0">
+<svg width="1000" height="700" viewBox="0 0 1000 700" style="background:white;max-width:none">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4"
+orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#334155"
+stroke-width="1.5"/></marker></defs>
+<g id="zoomRoot">
+<g class="node" ><rect x="395" y="63" width="210" height="52" rx="8" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/><text x="500" y="85" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Input: x</text><text x="500" y="102" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">placeholder</text></g>
+<g class="node" ><rect x="252" y="194" width="210" height="52" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="357" y="216" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Linear: branch_a</text><text x="357" y="232" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">72 params</text></g>
+<g class="node" ><rect x="538" y="194" width="210" height="52" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="643" y="216" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Linear: branch_b</text><text x="643" y="232" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">72 params</text></g>
+<g class="node" ><rect x="395" y="324" width="210" height="52" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="500" y="346" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">&lt;built-in function add&gt;</text><text x="500" y="363" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">call_function</text></g>
+<g class="node" ><rect x="395" y="455" width="210" height="52" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="500" y="477" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Linear: head</text><text x="500" y="494" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">36 params</text></g>
+<g class="node" ><rect x="395" y="585" width="210" height="52" rx="8" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/><text x="500" y="607" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Output</text><text x="500" y="624" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">output</text></g>
+<line class="e-always" x1="500" y1="115" x2="357" y2="194" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" />
+<line class="e-always" x1="500" y1="115" x2="643" y2="194" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" />
+<line class="e-always" x1="357" y1="246" x2="500" y2="324" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" />
+<line class="e-always" x1="643" y1="246" x2="500" y2="324" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" />
+<line class="e-always" x1="500" y1="376" x2="500" y2="455" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" />
+<line class="e-always" x1="500" y1="507" x2="500" y2="585" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" />
+</g>
+</svg>
+</div>
+<div style="padding:12px 20px">
+<h3 style="margin:4px 0">Weight distribution per block</h3>
+<p style="color:#475569;margin:4px 0">One histogram of weight values per
+block (middle 99% shown, outliers folded into the edge bins), with the
+weight mean ± std and RMS. Hover a bar for its count.</p>
+</div>
+<div style="padding:0 20px 20px 20px">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">Input: x</div><p style="font-size:11px;color:#64748b">no params</p></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">Linear: branch_a</div><svg width="220" height="66" viewBox="0 0 220 66"><rect class="hbar" x="1.0" y="21" width="7.2" height="39" fill="#334155"><title>6 weights</title></rect><rect class="hbar" x="10.2" y="54" width="7.2" height="6" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="19.3" y="40" width="7.2" height="20" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="28.5" y="40" width="7.2" height="20" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="37.7" y="54" width="7.2" height="6" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="46.8" y="47" width="7.2" height="13" fill="#334155"><title>2 weights</title></rect><rect class="hbar" x="56.0" y="54" width="7.2" height="6" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="65.2" y="34" width="7.2" height="26" fill="#334155"><title>4 weights</title></rect><rect class="hbar" x="74.3" y="47" width="7.2" height="13" fill="#334155"><title>2 weights</title></rect><rect class="hbar" x="83.5" y="34" width="7.2" height="26" fill="#334155"><title>4 weights</title></rect><rect class="hbar" x="92.7" y="47" width="7.2" height="13" fill="#334155"><title>2 weights</title></rect><rect class="hbar" x="101.8" y="14" width="7.2" height="46" fill="#334155"><title>7 weights</title></rect><rect class="hbar" x="111.0" y="54" width="7.2" height="6" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="120.2" y="40" width="7.2" height="20" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="129.3" y="60" width="7.2" height="0" fill="#334155"><title>0 weights</title></rect><rect class="hbar" x="138.5" y="40" width="7.2" height="20" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="147.7" y="21" width="7.2" height="39" fill="#334155"><title>6 weights</title></rect><rect class="hbar" x="156.8" y="8" width="7.2" height="52" fill="#334155"><title>8 weights</title></rect><rect class="hbar" x="166.0" y="54" width="7.2" height="6" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="175.2" y="54" width="7.2" height="6" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="184.3" y="34" width="7.2" height="26" fill="#334155"><title>4 weights</title></rect><rect class="hbar" x="193.5" y="40" width="7.2" height="20" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="202.7" y="54" width="7.2" height="6" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="211.8" y="28" width="7.2" height="32" fill="#334155"><title>5 weights</title></rect><line x1="0" y1="60" x2="220" y2="60" stroke="#94a3b8" stroke-width="1"/></svg><div style="font-size:11px;color:#475569">avg 0.0075 ± 0.2 · rms 0.2</div><div style="font-size:11px;color:#94a3b8">range [-0.35, 0.34] · n=72</div></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">Linear: branch_b</div><svg width="220" height="66" viewBox="0 0 220 66"><rect class="hbar" x="1.0" y="17" width="7.2" height="43" fill="#334155"><title>5 weights</title></rect><rect class="hbar" x="10.2" y="25" width="7.2" height="35" fill="#334155"><title>4 weights</title></rect><rect class="hbar" x="19.3" y="34" width="7.2" height="26" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="28.5" y="34" width="7.2" height="26" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="37.7" y="51" width="7.2" height="9" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="46.8" y="43" width="7.2" height="17" fill="#334155"><title>2 weights</title></rect><rect class="hbar" x="56.0" y="17" width="7.2" height="43" fill="#334155"><title>5 weights</title></rect><rect class="hbar" x="65.2" y="34" width="7.2" height="26" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="74.3" y="17" width="7.2" height="43" fill="#334155"><title>5 weights</title></rect><rect class="hbar" x="83.5" y="25" width="7.2" height="35" fill="#334155"><title>4 weights</title></rect><rect class="hbar" x="92.7" y="34" width="7.2" height="26" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="101.8" y="34" width="7.2" height="26" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="111.0" y="51" width="7.2" height="9" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="120.2" y="34" width="7.2" height="26" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="129.3" y="51" width="7.2" height="9" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="138.5" y="43" width="7.2" height="17" fill="#334155"><title>2 weights</title></rect><rect class="hbar" x="147.7" y="8" width="7.2" height="52" fill="#334155"><title>6 weights</title></rect><rect class="hbar" x="156.8" y="43" width="7.2" height="17" fill="#334155"><title>2 weights</title></rect><rect class="hbar" x="166.0" y="43" width="7.2" height="17" fill="#334155"><title>2 weights</title></rect><rect class="hbar" x="175.2" y="51" width="7.2" height="9" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="184.3" y="34" width="7.2" height="26" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="193.5" y="43" width="7.2" height="17" fill="#334155"><title>2 weights</title></rect><rect class="hbar" x="202.7" y="43" width="7.2" height="17" fill="#334155"><title>2 weights</title></rect><rect class="hbar" x="211.8" y="8" width="7.2" height="52" fill="#334155"><title>6 weights</title></rect><line x1="0" y1="60" x2="220" y2="60" stroke="#94a3b8" stroke-width="1"/></svg><div style="font-size:11px;color:#475569">avg -0.016 ± 0.21 · rms 0.21</div><div style="font-size:11px;color:#94a3b8">range [-0.34, 0.35] · n=72</div></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">&lt;built-in function add&gt;</div><p style="font-size:11px;color:#64748b">no params</p></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">Linear: head</div><svg width="220" height="66" viewBox="0 0 220 66"><rect class="hbar" x="1.0" y="29" width="7.2" height="31" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="10.2" y="50" width="7.2" height="10" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="19.3" y="39" width="7.2" height="21" fill="#334155"><title>2 weights</title></rect><rect class="hbar" x="28.5" y="50" width="7.2" height="10" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="37.7" y="39" width="7.2" height="21" fill="#334155"><title>2 weights</title></rect><rect class="hbar" x="46.8" y="39" width="7.2" height="21" fill="#334155"><title>2 weights</title></rect><rect class="hbar" x="56.0" y="50" width="7.2" height="10" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="65.2" y="8" width="7.2" height="52" fill="#334155"><title>5 weights</title></rect><rect class="hbar" x="74.3" y="60" width="7.2" height="0" fill="#334155"><title>0 weights</title></rect><rect class="hbar" x="83.5" y="50" width="7.2" height="10" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="92.7" y="50" width="7.2" height="10" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="101.8" y="60" width="7.2" height="0" fill="#334155"><title>0 weights</title></rect><rect class="hbar" x="111.0" y="50" width="7.2" height="10" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="120.2" y="39" width="7.2" height="21" fill="#334155"><title>2 weights</title></rect><rect class="hbar" x="129.3" y="60" width="7.2" height="0" fill="#334155"><title>0 weights</title></rect><rect class="hbar" x="138.5" y="50" width="7.2" height="10" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="147.7" y="60" width="7.2" height="0" fill="#334155"><title>0 weights</title></rect><rect class="hbar" x="156.8" y="39" width="7.2" height="21" fill="#334155"><title>2 weights</title></rect><rect class="hbar" x="166.0" y="29" width="7.2" height="31" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="175.2" y="60" width="7.2" height="0" fill="#334155"><title>0 weights</title></rect><rect class="hbar" x="184.3" y="29" width="7.2" height="31" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="193.5" y="29" width="7.2" height="31" fill="#334155"><title>3 weights</title></rect><rect class="hbar" x="202.7" y="50" width="7.2" height="10" fill="#334155"><title>1 weights</title></rect><rect class="hbar" x="211.8" y="50" width="7.2" height="10" fill="#334155"><title>1 weights</title></rect><line x1="0" y1="60" x2="220" y2="60" stroke="#94a3b8" stroke-width="1"/></svg><div style="font-size:11px;color:#475569">avg -0.0026 ± 0.21 · rms 0.21</div><div style="font-size:11px;color:#94a3b8">range [-0.32, 0.34] · n=36</div></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">Output</div><p style="font-size:11px;color:#64748b">no params</p></div>
+</div>
+</div>
+<div style="padding:12px 20px">
+<h3 style="margin:4px 0">Tensor visualizer: model input</h3>
+<p style="color:#475569;margin:4px 0">The input tensor the graph was traced
+with, followed by one card per layer output from the same probe pass.
+Click a cube to fix that slice and see the next dimension; the last
+two dimensions render as a heatmap of the tensor scalars (blue = negative,
+red = positive). Large tensors are average-pooled for display.</p>
+</div>
+<div style="padding:0 20px 20px 20px">
+<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">input[0] [2 × 8] · torch.float32</div><div style="font-size:11px;color:#475569">input[0] [2 × 8] → heatmap (pooled 2×8, range [-3.7, 1.9])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAAAaJJREFUeJzt3TFKHWEYhtGrKJaxTiNoIGWujXVsxMJ9ZCnp3ESyhtSxTBXELhBIERAXICKII9nCB0H0OaeY7p0ZeJhp/41lWZYVr9rWv8uXi3nnszffx9udnxfj7eP79Xi7uvwxml2ffBo/cufxbrx92Nweb/cP3q02x2teDJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkymky67c34xt8/fVxvP1wdDTeHt7OT6I5/XY62p0f746fefV3b7z9/ed+vP184EtO8LsOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRAzaWZVme+yVY/VdPCs0ipesuOkMAAAAASUVORK5CYII=" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div><div style="font-size:13px;font-weight:bold;color:#0f172a;margin:14px 0 8px 0">Per-layer outputs</div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">Linear: branch_a output [2 × 8] · torch.float32</div><div style="font-size:11px;color:#475569">Linear: branch_a [2 × 8] → heatmap (pooled 2×8, range [-1, 1.5])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAAAadJREFUeJzt3T1KnGEYhtEZMYWWAfuUwUUIKdMo2qSxcAcpJXsIWKRMHUhhrbiLCIK4A0lKK0X4glt4IITkOqeY7n6/n4uZdtbLsiwr/mubLx9XPx7HB+z9/Dbe3r45GG8fnrbG2+8Xs+f9dHg/vubrX3fj7fnj/D2dvFuvNsZr/hkiB4gcIHKAyAEiB4gcIHKAyAEiB4gcIHKAyAEiB4gcIHKAyAEiB4gcIHKAyAEiB4gcIHKAyAEiB4gcIHKAyAEiB4gcIHKAyAEiB4gcIHKAyAEiB4gcIHKAyAEiB4gcIHKAyAEiB4gcIHKAyAEiB4gcIHKAyJV/k9m7+Tw+4OzV6Xh79PX9eLt7vD/ebh8cj3Y715fja35Zfxxvdz+8HW9Xz3e+yQV+rgNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOSA9bIsy9++CVZ/1G+BtyNdbeiv6AAAAABJRU5ErkJggg==" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">Linear: branch_b output [2 × 8] · torch.float32</div><div style="font-size:11px;color:#475569">Linear: branch_b [2 × 8] → heatmap (pooled 2×8, range [-1.2, 2])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAAAaZJREFUeJzt3TFKHWEYhtFr1BC0jQhpA15II8RGkkYX4QZcSapsIbtIm8IFhBBwAcE6nY2FCBec4BY+kJA85xTTvf8MPMy0s7Usy7Liv7bzdLn+dTs+YPO4Pd5++7k/3l6e3oy3Bz++jnab9fvxPR93Xo6393uvx9s36+PVi/Gaf4bIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcuVvMr/ffRgfcP7lYrxdn5yNt9cPH8fbzdX30e7w7m58z8+7n8bbo7evxtvLtTc5wec6QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDthalmX52w/B6ln9AUvFIUZwsacpAAAAAElFTkSuQmCC" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">Linear: head output [2 × 4] · torch.float32</div><div style="font-size:11px;color:#475569">Linear: head [2 × 4] → heatmap (pooled 2×4, range [-0.95, 1.5])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAAAW5JREFUeJzt3TEuRUEAhtF5QqIShRWoKGzEGjSvUtqAJSgsRDR2oZLoVDYh0Y1YhDuJ75xi2n+SL3Pbu5tzzsG/dvh7fD8/Lhl/u9wv2T05+tp88/zjZaxwfH07DpYssymRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5ACRA0QOEDlA5MrfZJ7O7paMn15dLNkd76+bT95/3owVHrzkBp/rAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOUDkAJEDRA4QOWA355yrL8H4Uz+4ZxVMGOkKrQAAAABJRU5ErkJggg==" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div>
+</div>
+<script>
+function tnavToggle(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = el.style.display === 'none' ? '' : 'none';
+}
+const expanded = {};
+document.querySelectorAll('g.block').forEach(g => {
+  const nid = g.dataset.nid;
+  expanded[nid] = false;
+  g.style.cursor = 'pointer';
+  g.addEventListener('dblclick', () => setBlock(nid, !expanded[nid]));
+});
+function setBlock(nid, exp) {
+  expanded[nid] = exp;
+  document.querySelectorAll(`[data-parent="${nid}"]`).forEach(el => {
+    el.style.display = exp ? '' : 'none';
+  });
+  document.querySelectorAll(`[data-nid="${nid}"]`).forEach(el => {
+    if (el.classList.contains('block')) el.style.display = exp ? 'none' : '';
+    else el.style.display = exp ? 'none' : '';
+  });
+  refreshHeight();
+}
+const svgEl = document.querySelector('svg');
+const zoomRoot = document.getElementById('zoomRoot');
+const zoomVal = document.getElementById('zoomVal');
+let zoom = 1, baseH = 700;
+const BASE_W = 1000;
+function applyZoom() {
+  zoomRoot.setAttribute('transform', 'scale(' + zoom + ')');
+  svgEl.setAttribute('width', Math.round(BASE_W * zoom));
+  svgEl.setAttribute('height', Math.round(baseH * zoom));
+  svgEl.setAttribute('viewBox', '0 0 ' + BASE_W + ' ' + baseH);
+  zoomVal.textContent = Math.round(zoom * 100) + '%';
+}
+document.getElementById('zoom').oninput = e => {
+  zoom = parseFloat(e.target.value);
+  applyZoom();
+};
+function refreshHeight() {
+  baseH = 700;
+  document.querySelectorAll('g.dock').forEach(g => {
+    if (g.style.display !== 'none') baseH = Math.max(baseH, +g.dataset.bottom);
+  });
+  applyZoom();
+}
+refreshHeight();
+document.getElementById('expAll').onclick = () =>
+  document.querySelectorAll('g.block').forEach(g => setBlock(g.dataset.nid, true));
+document.getElementById('colAll').onclick = () =>
+  document.querySelectorAll('g.block').forEach(g => setBlock(g.dataset.nid, false));
+</script>
+</body></html>

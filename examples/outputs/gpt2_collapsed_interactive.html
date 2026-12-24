@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>GPT2Model — modelviz</title></head>
+<body style="margin:0;background:#f8fafc;font-family:sans-serif">
+<div style="padding:12px 20px">
+<h2 style="margin:4px 0">GPT2Model — modelviz</h2>
+<p style="color:#475569;margin:4px 0">Double-click a ⧉ block to open its inner workings below the graph (theory-style for built-in layers, auto-traced for custom blocks); double-click again to collapse. Drag the zoom slider to inspect dense graphs in detail; the canvas grows with the graph and scrolls.</p>
+<button id="expAll">Expand all</button>
+<button id="colAll">Collapse all</button>
+<label style="margin-left:16px;color:#475569">Zoom
+<input type="range" id="zoom" min="0.4" max="2.5" step="0.05" value="1"
+style="vertical-align:middle;width:180px"></label>
+<span id="zoomVal">100%</span>
+</div>
+<div style="overflow:auto;max-height:82vh;border:1px solid #e2e8f0">
+<svg width="1000" height="700" viewBox="0 0 1000 700" style="background:white;max-width:none">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4"
+orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#334155"
+stroke-width="1.5"/></marker></defs>
+<g id="zoomRoot">
+<g class="node" ><rect x="395" y="63" width="210" height="52" rx="8" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/><text x="500" y="85" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Input</text><text x="500" y="102" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">placeholder</text></g>
+<g class="node" ><rect x="395" y="150" width="210" height="52" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="500" y="172" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Embedding: wte</text><text x="500" y="189" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">38,597,376 params</text></g>
+<g class="node" ><rect x="395" y="237" width="210" height="52" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="500" y="259" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Embedding: wpe</text><text x="500" y="276" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">786,432 params</text></g>
+<g class="node" ><rect x="395" y="324" width="210" height="52" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="500" y="346" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: drop</text><text x="500" y="363" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text></g>
+<g class="node" ><rect x="395" y="411" width="210" height="52" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="500" y="433" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: h.0.ln_1</text><text x="500" y="450" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text></g>
+<g class="node" ><rect x="395" y="585" width="210" height="52" rx="8" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/><text x="500" y="607" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Output</text><text x="500" y="624" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">output</text></g>
+<g class="node block" data-nid="repeat_block_0" ><title>Double-click to see inside</title><rect x="390" y="493" width="220" height="62" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="500" y="518" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#0f172a">⧉ Block ×12</text><text x="500" y="538" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#92400e">double-click to expand</text></g>
+<line class="e-always" x1="500" y1="115" x2="500" y2="150" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" />
+<line class="e-always" x1="500" y1="202" x2="500" y2="237" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" />
+<line class="e-always" x1="500" y1="289" x2="500" y2="324" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" />
+<line class="e-always" x1="500" y1="376" x2="500" y2="411" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" />
+<line class="e-col" x1="500" y1="463" x2="500" y2="493" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" data-nid="repeat_block_0"/>
+<line class="e-col" x1="500" y1="555" x2="500" y2="585" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" data-nid="repeat_block_0"/>
+<g class="dock" data-kind="custom" data-parent="repeat_block_0" data-bottom="11155" style="display:none" transform="translate(30,710)">
+<rect x="0" y="0" width="940" height="10435" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="470" y="20" text-anchor="middle" font-size="14" font-weight="bold" font-family="sans-serif" fill="#0f172a">Block ×12 — traced inner structure</text>
+<rect x="360" y="165" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="184" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_attn</text>
+<text x="470" y="201" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,771,776 params</text>
+<rect x="360" y="250" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="269" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="286" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">590,592 params</text>
+<rect x="360" y="335" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="354" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: attn_dropout</text>
+<text x="470" y="371" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="419" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="438" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: resid_dropout</text>
+<text x="470" y="455" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="504" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="523" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_2</text>
+<text x="470" y="540" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="589" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="608" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_fc</text>
+<text x="470" y="625" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,362,368 params</text>
+<rect x="360" y="674" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="693" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="710" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,360,064 params</text>
+<rect x="360" y="759" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="778" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">NewGELUActivation: act</text>
+<text x="470" y="795" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">NewGELUActivation</text>
+<rect x="360" y="844" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="863" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: dropout</text>
+<text x="470" y="880" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="928" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="947" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_1</text>
+<text x="470" y="964" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="1013" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="1032" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_attn</text>
+<text x="470" y="1049" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,771,776 params</text>
+<rect x="360" y="1098" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="1117" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="1134" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">590,592 params</text>
+<rect x="360" y="1183" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="1202" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: attn_dropout</text>
+<text x="470" y="1219" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="1268" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="1287" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: resid_dropout</text>
+<text x="470" y="1304" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="1353" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="1372" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_2</text>
+<text x="470" y="1389" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="1437" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="1456" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_fc</text>
+<text x="470" y="1473" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,362,368 params</text>
+<rect x="360" y="1522" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="1541" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="1558" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,360,064 params</text>
+<rect x="360" y="1607" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="1626" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">NewGELUActivation: act</text>
+<text x="470" y="1643" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">NewGELUActivation</text>
+<rect x="360" y="1692" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="1711" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: dropout</text>
+<text x="470" y="1728" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="1777" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="1796" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_1</text>
+<text x="470" y="1813" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="1862" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="1881" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_attn</text>
+<text x="470" y="1898" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,771,776 params</text>
+<rect x="360" y="1946" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="1965" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="1982" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">590,592 params</text>
+<rect x="360" y="2031" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="2050" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: attn_dropout</text>
+<text x="470" y="2067" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="2116" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="2135" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: resid_dropout</text>
+<text x="470" y="2152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="2201" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="2220" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_2</text>
+<text x="470" y="2237" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="2286" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="2305" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_fc</text>
+<text x="470" y="2322" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,362,368 params</text>
+<rect x="360" y="2371" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="2390" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="2407" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,360,064 params</text>
+<rect x="360" y="2455" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="2474" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">NewGELUActivation: act</text>
+<text x="470" y="2491" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">NewGELUActivation</text>
+<rect x="360" y="2540" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="2559" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: dropout</text>
+<text x="470" y="2576" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="2625" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="2644" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_1</text>
+<text x="470" y="2661" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="2710" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="2729" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_attn</text>
+<text x="470" y="2746" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,771,776 params</text>
+<rect x="360" y="2795" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="2814" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="2831" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">590,592 params</text>
+<rect x="360" y="2880" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="2899" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: attn_dropout</text>
+<text x="470" y="2916" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="2964" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="2983" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: resid_dropout</text>
+<text x="470" y="3000" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="3049" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="3068" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_2</text>
+<text x="470" y="3085" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="3134" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="3153" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_fc</text>
+<text x="470" y="3170" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,362,368 params</text>
+<rect x="360" y="3219" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="3238" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="3255" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,360,064 params</text>
+<rect x="360" y="3304" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="3323" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">NewGELUActivation: act</text>
+<text x="470" y="3340" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">NewGELUActivation</text>
+<rect x="360" y="3389" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="3408" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: dropout</text>
+<text x="470" y="3425" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="3473" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="3492" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_1</text>
+<text x="470" y="3509" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="3558" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="3577" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_attn</text>
+<text x="470" y="3594" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,771,776 params</text>
+<rect x="360" y="3643" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="3662" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="3679" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">590,592 params</text>
+<rect x="360" y="3728" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="3747" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: attn_dropout</text>
+<text x="470" y="3764" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="3813" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="3832" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: resid_dropout</text>
+<text x="470" y="3849" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="3898" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="3917" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_2</text>
+<text x="470" y="3934" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="3982" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="4001" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_fc</text>
+<text x="470" y="4018" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,362,368 params</text>
+<rect x="360" y="4067" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="4086" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="4103" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,360,064 params</text>
+<rect x="360" y="4152" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="4171" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">NewGELUActivation: act</text>
+<text x="470" y="4188" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">NewGELUActivation</text>
+<rect x="360" y="4237" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="4256" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: dropout</text>
+<text x="470" y="4273" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="4322" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="4341" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_1</text>
+<text x="470" y="4358" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="4407" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="4426" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_attn</text>
+<text x="470" y="4443" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,771,776 params</text>
+<rect x="360" y="4491" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="4510" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="4527" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">590,592 params</text>
+<rect x="360" y="4576" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="4595" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: attn_dropout</text>
+<text x="470" y="4612" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="4661" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="4680" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: resid_dropout</text>
+<text x="470" y="4697" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="4746" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="4765" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_2</text>
+<text x="470" y="4782" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="4831" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="4850" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_fc</text>
+<text x="470" y="4867" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,362,368 params</text>
+<rect x="360" y="4916" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="4935" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="4952" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,360,064 params</text>
+<rect x="360" y="5000" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="5019" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">NewGELUActivation: act</text>
+<text x="470" y="5036" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">NewGELUActivation</text>
+<rect x="360" y="5085" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="5104" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: dropout</text>
+<text x="470" y="5121" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="5170" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="5189" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_1</text>
+<text x="470" y="5206" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="5255" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="5274" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_attn</text>
+<text x="470" y="5291" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,771,776 params</text>
+<rect x="360" y="5340" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="5359" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="5376" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">590,592 params</text>
+<rect x="360" y="5425" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="5444" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: attn_dropout</text>
+<text x="470" y="5461" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="5509" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="5528" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: resid_dropout</text>
+<text x="470" y="5545" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="5594" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="5613" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_2</text>
+<text x="470" y="5630" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="5679" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="5698" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_fc</text>
+<text x="470" y="5715" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,362,368 params</text>
+<rect x="360" y="5764" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="5783" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="5800" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,360,064 params</text>
+<rect x="360" y="5849" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="5868" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">NewGELUActivation: act</text>
+<text x="470" y="5885" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">NewGELUActivation</text>
+<rect x="360" y="5934" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="5953" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: dropout</text>
+<text x="470" y="5970" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="6018" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="6037" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_1</text>
+<text x="470" y="6054" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="6103" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="6122" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_attn</text>
+<text x="470" y="6139" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,771,776 params</text>
+<rect x="360" y="6188" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="6207" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="6224" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">590,592 params</text>
+<rect x="360" y="6273" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="6292" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: attn_dropout</text>
+<text x="470" y="6309" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="6358" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="6377" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: resid_dropout</text>
+<text x="470" y="6394" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="6443" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="6462" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_2</text>
+<text x="470" y="6479" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="6527" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="6546" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_fc</text>
+<text x="470" y="6563" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,362,368 params</text>
+<rect x="360" y="6612" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="6631" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="6648" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,360,064 params</text>
+<rect x="360" y="6697" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="6716" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">NewGELUActivation: act</text>
+<text x="470" y="6733" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">NewGELUActivation</text>
+<rect x="360" y="6782" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="6801" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: dropout</text>
+<text x="470" y="6818" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="6867" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="6886" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_1</text>
+<text x="470" y="6903" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="6952" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="6971" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_attn</text>
+<text x="470" y="6988" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,771,776 params</text>
+<rect x="360" y="7036" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="7055" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="7072" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">590,592 params</text>
+<rect x="360" y="7121" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="7140" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: attn_dropout</text>
+<text x="470" y="7157" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="7206" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="7225" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: resid_dropout</text>
+<text x="470" y="7242" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="7291" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="7310" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_2</text>
+<text x="470" y="7327" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="7376" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="7395" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_fc</text>
+<text x="470" y="7412" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,362,368 params</text>
+<rect x="360" y="7461" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="7480" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="7497" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,360,064 params</text>
+<rect x="360" y="7545" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="7564" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">NewGELUActivation: act</text>
+<text x="470" y="7581" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">NewGELUActivation</text>
+<rect x="360" y="7630" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="7649" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: dropout</text>
+<text x="470" y="7666" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="7715" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="7734" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_1</text>
+<text x="470" y="7751" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="7800" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="7819" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_attn</text>
+<text x="470" y="7836" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,771,776 params</text>
+<rect x="360" y="7885" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="7904" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="7921" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">590,592 params</text>
+<rect x="360" y="7970" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="7989" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: attn_dropout</text>
+<text x="470" y="8006" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="8054" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="8073" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: resid_dropout</text>
+<text x="470" y="8090" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="8139" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="8158" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_2</text>
+<text x="470" y="8175" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="8224" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="8243" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_fc</text>
+<text x="470" y="8260" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,362,368 params</text>
+<rect x="360" y="8309" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="8328" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="8345" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,360,064 params</text>
+<rect x="360" y="8394" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="8413" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">NewGELUActivation: act</text>
+<text x="470" y="8430" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">NewGELUActivation</text>
+<rect x="360" y="8479" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="8498" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: dropout</text>
+<text x="470" y="8515" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="8563" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="8582" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_1</text>
+<text x="470" y="8599" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="8648" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="8667" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_attn</text>
+<text x="470" y="8684" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,771,776 params</text>
+<rect x="360" y="8733" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="8752" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="8769" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">590,592 params</text>
+<rect x="360" y="8818" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="8837" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: attn_dropout</text>
+<text x="470" y="8854" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="8903" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="8922" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: resid_dropout</text>
+<text x="470" y="8939" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="8988" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="9007" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_2</text>
+<text x="470" y="9024" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="9072" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="9091" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_fc</text>
+<text x="470" y="9108" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,362,368 params</text>
+<rect x="360" y="9157" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="9176" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="9193" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,360,064 params</text>
+<rect x="360" y="9242" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="9261" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">NewGELUActivation: act</text>
+<text x="470" y="9278" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">NewGELUActivation</text>
+<rect x="360" y="9327" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="9346" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: dropout</text>
+<text x="470" y="9363" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="9412" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="9431" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_1</text>
+<text x="470" y="9448" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="9497" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="9516" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_attn</text>
+<text x="470" y="9533" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,771,776 params</text>
+<rect x="360" y="9581" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="9600" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="9617" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">590,592 params</text>
+<rect x="360" y="9666" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="9685" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: attn_dropout</text>
+<text x="470" y="9702" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="9751" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="9770" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: resid_dropout</text>
+<text x="470" y="9787" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="9836" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="9855" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_2</text>
+<text x="470" y="9872" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="9921" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="9940" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_fc</text>
+<text x="470" y="9957" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,362,368 params</text>
+<rect x="360" y="10006" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="10025" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Conv1D: c_proj</text>
+<text x="470" y="10042" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">2,360,064 params</text>
+<rect x="360" y="10090" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="10109" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">NewGELUActivation: act</text>
+<text x="470" y="10126" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">NewGELUActivation</text>
+<rect x="360" y="10175" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="10194" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">Dropout: dropout</text>
+<text x="470" y="10211" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">Dropout</text>
+<rect x="360" y="10260" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="10279" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">LayerNorm: ln_f</text>
+<text x="470" y="10296" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">1,536 params</text>
+<rect x="360" y="80" width="220" height="50" rx="8" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="99" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">in</text>
+<text x="470" y="116" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">input</text>
+<rect x="360" y="10345" width="220" height="50" rx="8" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="10364" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#0f172a">out</text>
+<text x="470" y="10381" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#64748b">output</text>
+<line x1="470" y1="215" x2="470" y2="250" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="300" x2="470" y2="335" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="385" x2="470" y2="419" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="469" x2="470" y2="504" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="554" x2="470" y2="589" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="639" x2="470" y2="674" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="724" x2="470" y2="759" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="809" x2="470" y2="844" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="894" x2="470" y2="928" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="978" x2="470" y2="1013" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="1063" x2="470" y2="1098" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="1148" x2="470" y2="1183" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="1233" x2="470" y2="1268" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="1318" x2="470" y2="1353" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="1403" x2="470" y2="1437" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="1487" x2="470" y2="1522" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="1572" x2="470" y2="1607" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="1657" x2="470" y2="1692" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="1742" x2="470" y2="1777" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="1827" x2="470" y2="1862" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="1912" x2="470" y2="1946" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="1996" x2="470" y2="2031" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="2081" x2="470" y2="2116" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="2166" x2="470" y2="2201" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="2251" x2="470" y2="2286" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="2336" x2="470" y2="2371" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="2421" x2="470" y2="2455" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="2505" x2="470" y2="2540" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="2590" x2="470" y2="2625" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="2675" x2="470" y2="2710" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="2760" x2="470" y2="2795" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="2845" x2="470" y2="2880" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="2930" x2="470" y2="2964" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="3014" x2="470" y2="3049" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="3099" x2="470" y2="3134" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="3184" x2="470" y2="3219" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="3269" x2="470" y2="3304" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="3354" x2="470" y2="3389" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="3439" x2="470" y2="3473" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="3523" x2="470" y2="3558" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="3608" x2="470" y2="3643" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="3693" x2="470" y2="3728" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="3778" x2="470" y2="3813" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="3863" x2="470" y2="3898" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="3948" x2="470" y2="3982" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="4032" x2="470" y2="4067" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="4117" x2="470" y2="4152" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="4202" x2="470" y2="4237" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="4287" x2="470" y2="4322" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="4372" x2="470" y2="4407" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="4457" x2="470" y2="4491" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="4541" x2="470" y2="4576" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="4626" x2="470" y2="4661" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="4711" x2="470" y2="4746" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="4796" x2="470" y2="4831" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="4881" x2="470" y2="4916" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="4966" x2="470" y2="5000" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="5050" x2="470" y2="5085" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="5135" x2="470" y2="5170" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="5220" x2="470" y2="5255" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="5305" x2="470" y2="5340" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="5390" x2="470" y2="5425" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="5475" x2="470" y2="5509" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="5559" x2="470" y2="5594" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="5644" x2="470" y2="5679" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="5729" x2="470" y2="5764" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="5814" x2="470" y2="5849" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="5899" x2="470" y2="5934" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="5984" x2="470" y2="6018" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="6068" x2="470" y2="6103" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="6153" x2="470" y2="6188" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="6238" x2="470" y2="6273" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="6323" x2="470" y2="6358" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="6408" x2="470" y2="6443" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="6493" x2="470" y2="6527" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="6577" x2="470" y2="6612" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="6662" x2="470" y2="6697" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="6747" x2="470" y2="6782" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="6832" x2="470" y2="6867" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="6917" x2="470" y2="6952" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="7002" x2="470" y2="7036" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="7086" x2="470" y2="7121" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="7171" x2="470" y2="7206" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="7256" x2="470" y2="7291" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="7341" x2="470" y2="7376" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="7426" x2="470" y2="7461" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="7511" x2="470" y2="7545" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="7595" x2="470" y2="7630" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="7680" x2="470" y2="7715" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="7765" x2="470" y2="7800" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="7850" x2="470" y2="7885" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="7935" x2="470" y2="7970" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="8020" x2="470" y2="8054" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="8104" x2="470" y2="8139" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="8189" x2="470" y2="8224" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="8274" x2="470" y2="8309" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="8359" x2="470" y2="8394" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="8444" x2="470" y2="8479" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="8529" x2="470" y2="8563" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="8613" x2="470" y2="8648" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="8698" x2="470" y2="8733" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="8783" x2="470" y2="8818" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="8868" x2="470" y2="8903" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="8953" x2="470" y2="8988" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="9038" x2="470" y2="9072" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="9122" x2="470" y2="9157" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="9207" x2="470" y2="9242" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="9292" x2="470" y2="9327" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="9377" x2="470" y2="9412" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="9462" x2="470" y2="9497" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="9547" x2="470" y2="9581" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="9631" x2="470" y2="9666" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="9716" x2="470" y2="9751" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="9801" x2="470" y2="9836" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="9886" x2="470" y2="9921" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="9971" x2="470" y2="10006" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="10056" x2="470" y2="10090" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="10140" x2="470" y2="10175" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="10225" x2="470" y2="10260" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="130" x2="470" y2="165" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="470" y1="10310" x2="470" y2="10345" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+</g>
+<line class="e-exp" data-parent="repeat_block_0" x1="500" y1="463" x2="70" y2="5928" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" style="display:none"/>
+<line class="e-exp" data-parent="repeat_block_0" x1="930" y1="5928" x2="500" y2="585" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)" style="display:none"/>
+</g>
+</svg>
+</div>
+<div style="padding:12px 20px">
+<h3 style="margin:4px 0">Weight distribution per block</h3>
+<p style="color:#475569;margin:4px 0">One histogram of weight values per
+block (middle 99% shown, outliers folded into the edge bins), with the
+weight mean ± std and RMS. Hover a bar for its count.</p>
+</div>
+<div style="padding:0 20px 20px 20px">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">Input</div><p style="font-size:11px;color:#64748b">no params</p></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">Embedding: wte</div><svg width="220" height="66" viewBox="0 0 220 66"><rect class="hbar" x="1.0" y="55" width="7.2" height="5" fill="#334155"><title>1797 weights</title></rect><rect class="hbar" x="10.2" y="56" width="7.2" height="4" fill="#334155"><title>1348 weights</title></rect><rect class="hbar" x="19.3" y="54" width="7.2" height="6" fill="#334155"><title>2084 weights</title></rect><rect class="hbar" x="28.5" y="51" width="7.2" height="9" fill="#334155"><title>3168 weights</title></rect><rect class="hbar" x="37.7" y="47" width="7.2" height="13" fill="#334155"><title>4413 weights</title></rect><rect class="hbar" x="46.8" y="41" width="7.2" height="19" fill="#334155"><title>6358 weights</title></rect><rect class="hbar" x="56.0" y="35" width="7.2" height="25" fill="#334155"><title>8414 weights</title></rect><rect class="hbar" x="65.2" y="28" width="7.2" height="32" fill="#334155"><title>10619 weights</title></rect><rect class="hbar" x="74.3" y="22" width="7.2" height="38" fill="#334155"><title>12824 weights</title></rect><rect class="hbar" x="83.5" y="15" width="7.2" height="45" fill="#334155"><title>15203 weights</title></rect><rect class="hbar" x="92.7" y="11" width="7.2" height="49" fill="#334155"><title>16458 weights</title></rect><rect class="hbar" x="101.8" y="8" width="7.2" height="52" fill="#334155"><title>17300 weights</title></rect><rect class="hbar" x="111.0" y="8" width="7.2" height="52" fill="#334155"><title>17378 weights</title></rect><rect class="hbar" x="120.2" y="10" width="7.2" height="50" fill="#334155"><title>16545 weights</title></rect><rect class="hbar" x="129.3" y="15" width="7.2" height="45" fill="#334155"><title>15116 weights</title></rect><rect class="hbar" x="138.5" y="21" width="7.2" height="39" fill="#334155"><title>13103 weights</title></rect><rect class="hbar" x="147.7" y="27" width="7.2" height="33" fill="#334155"><title>10913 weights</title></rect><rect class="hbar" x="156.8" y="34" width="7.2" height="26" fill="#334155"><title>8533 weights</title></rect><rect class="hbar" x="166.0" y="41" width="7.2" height="19" fill="#334155"><title>6317 weights</title></rect><rect class="hbar" x="175.2" y="46" width="7.2" height="14" fill="#334155"><title>4655 weights</title></rect><rect class="hbar" x="184.3" y="50" width="7.2" height="10" fill="#334155"><title>3217 weights</title></rect><rect class="hbar" x="193.5" y="54" width="7.2" height="6" fill="#334155"><title>2107 weights</title></rect><rect class="hbar" x="202.7" y="56" width="7.2" height="4" fill="#334155"><title>1361 weights</title></rect><rect class="hbar" x="211.8" y="55" width="7.2" height="5" fill="#334155"><title>1797 weights</title></rect><line x1="0" y1="60" x2="220" y2="60" stroke="#94a3b8" stroke-width="1"/></svg><div style="font-size:11px;color:#475569">avg 0.00038 ± 0.14 · rms 0.14</div><div style="font-size:11px;color:#94a3b8">range [-0.31, 0.32] · n=38,597,376</div></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">Embedding: wpe</div><svg width="220" height="66" viewBox="0 0 220 66"><rect class="hbar" x="1.0" y="60" width="7.2" height="0" fill="#334155"><title>1710 weights</title></rect><rect class="hbar" x="10.2" y="60" width="7.2" height="0" fill="#334155"><title>452 weights</title></rect><rect class="hbar" x="19.3" y="60" width="7.2" height="0" fill="#334155"><title>437 weights</title></rect><rect class="hbar" x="28.5" y="60" width="7.2" height="0" fill="#334155"><title>548 weights</title></rect><rect class="hbar" x="37.7" y="60" width="7.2" height="0" fill="#334155"><title>622 weights</title></rect><rect class="hbar" x="46.8" y="60" width="7.2" height="0" fill="#334155"><title>655 weights</title></rect><rect class="hbar" x="56.0" y="60" width="7.2" height="0" fill="#334155"><title>720 weights</title></rect><rect class="hbar" x="65.2" y="60" width="7.2" height="0" fill="#334155"><title>825 weights</title></rect><rect class="hbar" x="74.3" y="60" width="7.2" height="0" fill="#334155"><title>882 weights</title></rect><rect class="hbar" x="83.5" y="60" width="7.2" height="0" fill="#334155"><title>1193 weights</title></rect><rect class="hbar" x="92.7" y="60" width="7.2" height="0" fill="#334155"><title>2177 weights</title></rect><rect class="hbar" x="101.8" y="8" width="7.2" height="52" fill="#334155"><title>234081 weights</title></rect><rect class="hbar" x="111.0" y="58" width="7.2" height="2" fill="#334155"><title>8250 weights</title></rect><rect class="hbar" x="120.2" y="60" width="7.2" height="0" fill="#334155"><title>1371 weights</title></rect><rect class="hbar" x="129.3" y="60" width="7.2" height="0" fill="#334155"><title>1148 weights</title></rect><rect class="hbar" x="138.5" y="60" width="7.2" height="0" fill="#334155"><title>1038 weights</title></rect><rect class="hbar" x="147.7" y="60" width="7.2" height="0" fill="#334155"><title>808 weights</title></rect><rect class="hbar" x="156.8" y="60" width="7.2" height="0" fill="#334155"><title>819 weights</title></rect><rect class="hbar" x="166.0" y="60" width="7.2" height="0" fill="#334155"><title>749 weights</title></rect><rect class="hbar" x="175.2" y="60" width="7.2" height="0" fill="#334155"><title>590 weights</title></rect><rect class="hbar" x="184.3" y="60" width="7.2" height="0" fill="#334155"><title>475 weights</title></rect><rect class="hbar" x="193.5" y="60" width="7.2" height="0" fill="#334155"><title>485 weights</title></rect><rect class="hbar" x="202.7" y="60" width="7.2" height="0" fill="#334155"><title>463 weights</title></rect><rect class="hbar" x="211.8" y="60" width="7.2" height="0" fill="#334155"><title>1646 weights</title></rect><line x1="0" y1="60" x2="220" y2="60" stroke="#94a3b8" stroke-width="1"/></svg><div style="font-size:11px;color:#475569">avg -0.00068 ± 0.12 · rms 0.12</div><div style="font-size:11px;color:#94a3b8">range [-0.71, 0.74] · n=786,432</div></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">Dropout: drop</div><p style="font-size:11px;color:#64748b">no params</p></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">LayerNorm: h.0.ln_1</div><svg width="220" height="66" viewBox="0 0 220 66"><rect class="hbar" x="1.0" y="59" width="7.2" height="1" fill="#334155"><title>10 weights</title></rect><rect class="hbar" x="10.2" y="59" width="7.2" height="1" fill="#334155"><title>5 weights</title></rect><rect class="hbar" x="19.3" y="59" width="7.2" height="1" fill="#334155"><title>6 weights</title></rect><rect class="hbar" x="28.5" y="59" width="7.2" height="1" fill="#334155"><title>11 weights</title></rect><rect class="hbar" x="37.7" y="58" width="7.2" height="2" fill="#334155"><title>15 weights</title></rect><rect class="hbar" x="46.8" y="57" width="7.2" height="3" fill="#334155"><title>24 weights</title></rect><rect class="hbar" x="56.0" y="56" width="7.2" height="4" fill="#334155"><title>31 weights</title></rect><rect class="hbar" x="65.2" y="41" width="7.2" height="19" fill="#334155"><title>149 weights</title></rect><rect class="hbar" x="74.3" y="8" width="7.2" height="52" fill="#334155"><title>399 weights</title></rect><rect class="hbar" x="83.5" y="54" width="7.2" height="6" fill="#334155"><title>44 weights</title></rect><rect class="hbar" x="92.7" y="57" width="7.2" height="3" fill="#334155"><title>24 weights</title></rect><rect class="hbar" x="101.8" y="56" width="7.2" height="4" fill="#334155"><title>28 weights</title></rect><rect class="hbar" x="111.0" y="54" width="7.2" height="6" fill="#334155"><title>45 weights</title></rect><rect class="hbar" x="120.2" y="57" width="7.2" height="3" fill="#334155"><title>21 weights</title></rect><rect class="hbar" x="129.3" y="58" width="7.2" height="2" fill="#334155"><title>14 weights</title></rect><rect class="hbar" x="138.5" y="59" width="7.2" height="1" fill="#334155"><title>8 weights</title></rect><rect class="hbar" x="147.7" y="59" width="7.2" height="1" fill="#334155"><title>11 weights</title></rect><rect class="hbar" x="156.8" y="58" width="7.2" height="2" fill="#334155"><title>15 weights</title></rect><rect class="hbar" x="166.0" y="57" width="7.2" height="3" fill="#334155"><title>22 weights</title></rect><rect class="hbar" x="175.2" y="50" width="7.2" height="10" fill="#334155"><title>78 weights</title></rect><rect class="hbar" x="184.3" y="29" width="7.2" height="31" fill="#334155"><title>236 weights</title></rect><rect class="hbar" x="193.5" y="30" width="7.2" height="30" fill="#334155"><title>230 weights</title></rect><rect class="hbar" x="202.7" y="50" width="7.2" height="10" fill="#334155"><title>73 weights</title></rect><rect class="hbar" x="211.8" y="55" width="7.2" height="5" fill="#334155"><title>37 weights</title></rect><line x1="0" y1="60" x2="220" y2="60" stroke="#94a3b8" stroke-width="1"/></svg><div style="font-size:11px;color:#475569">avg 0.087 ± 0.1 · rms 0.13</div><div style="font-size:11px;color:#94a3b8">range [-0.13, 0.24] · n=1,536</div></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">Output</div><p style="font-size:11px;color:#64748b">no params</p></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;width:250px;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a">Block ×12</div><svg width="220" height="66" viewBox="0 0 220 66"><rect class="hbar" x="1.0" y="56" width="7.2" height="4" fill="#334155"><title>1540 weights</title></rect><rect class="hbar" x="10.2" y="58" width="7.2" height="2" fill="#334155"><title>766 weights</title></rect><rect class="hbar" x="19.3" y="57" width="7.2" height="3" fill="#334155"><title>1294 weights</title></rect><rect class="hbar" x="28.5" y="56" width="7.2" height="4" fill="#334155"><title>1866 weights</title></rect><rect class="hbar" x="37.7" y="53" width="7.2" height="7" fill="#334155"><title>3046 weights</title></rect><rect class="hbar" x="46.8" y="50" width="7.2" height="10" fill="#334155"><title>4465 weights</title></rect><rect class="hbar" x="56.0" y="45" width="7.2" height="15" fill="#334155"><title>6562 weights</title></rect><rect class="hbar" x="65.2" y="39" width="7.2" height="21" fill="#334155"><title>9312 weights</title></rect><rect class="hbar" x="74.3" y="31" width="7.2" height="29" fill="#334155"><title>12497 weights</title></rect><rect class="hbar" x="83.5" y="22" width="7.2" height="38" fill="#334155"><title>16512 weights</title></rect><rect class="hbar" x="92.7" y="15" width="7.2" height="45" fill="#334155"><title>19946 weights</title></rect><rect class="hbar" x="101.8" y="8" width="7.2" height="52" fill="#334155"><title>22786 weights</title></rect><rect class="hbar" x="111.0" y="8" width="7.2" height="52" fill="#334155"><title>22798 weights</title></rect><rect class="hbar" x="120.2" y="15" width="7.2" height="45" fill="#334155"><title>19711 weights</title></rect><rect class="hbar" x="129.3" y="23" width="7.2" height="37" fill="#334155"><title>16402 weights</title></rect><rect class="hbar" x="138.5" y="31" width="7.2" height="29" fill="#334155"><title>12625 weights</title></rect><rect class="hbar" x="147.7" y="39" width="7.2" height="21" fill="#334155"><title>9113 weights</title></rect><rect class="hbar" x="156.8" y="45" width="7.2" height="15" fill="#334155"><title>6467 weights</title></rect><rect class="hbar" x="166.0" y="50" width="7.2" height="10" fill="#334155"><title>4362 weights</title></rect><rect class="hbar" x="175.2" y="53" width="7.2" height="7" fill="#334155"><title>2878 weights</title></rect><rect class="hbar" x="184.3" y="56" width="7.2" height="4" fill="#334155"><title>1853 weights</title></rect><rect class="hbar" x="193.5" y="57" width="7.2" height="3" fill="#334155"><title>1162 weights</title></rect><rect class="hbar" x="202.7" y="58" width="7.2" height="2" fill="#334155"><title>748 weights</title></rect><rect class="hbar" x="211.8" y="57" width="7.2" height="3" fill="#334155"><title>1473 weights</title></rect><line x1="0" y1="60" x2="220" y2="60" stroke="#94a3b8" stroke-width="1"/></svg><div style="font-size:11px;color:#475569">avg -0.0009 ± 0.13 · rms 0.13</div><div style="font-size:11px;color:#94a3b8">range [-0.38, 0.38] · n=85,054,464</div></div>
+</div>
+</div>
+<div style="padding:12px 20px">
+<h3 style="margin:4px 0">Tensor visualizer: model input</h3>
+<p style="color:#475569;margin:4px 0">The input tensor the graph was traced
+with, followed by one card per layer output from the same probe pass.
+Click a cube to fix that slice and see the next dimension; the last
+two dimensions render as a heatmap of the tensor scalars (blue = negative,
+red = positive). Large tensors are average-pooled for display.</p>
+</div>
+<div style="padding:0 20px 20px 20px">
+<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">input_ids [2 × 8] · torch.int64</div><div style="font-size:11px;color:#475569">input_ids [2 × 8] → heatmap (pooled 2×8, range [28, 98])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAAAatJREFUeJzt3TFqFWEYhtF7JSAiEkhpJWncgIVgkRS3CG4iWwi4AtuswCVYuAWDbZqQKkWauABFsFFCLiNu4QMJ5jmnmO79Z+Bhpp31sizLigdt5+/l18fT8QE/zi/G2+3t3Xj7ePfpePvs8GC0+3n2ZXzPq0+X4+3rD+/G2yeb49Wj8Zr/hsgBIgeIHCBygMgBIgeIHCBygMgBIgeIHCBygMgBIgeIHCBygMgBIgeIHCBygMgBIgeIHCBygMgBIgeIHCBygMgBIgeIHCBygMgBIgeIHCBygMgBIgeIHCBygMgBIgeIHCBygMgBIgeIHCBygMgBIgeIHCBy5W8yv2++jg/YO3wz3m6/fxtv1/svx9vPm/ej3Yu3z8f3fHVyNN5ur6/G29XGm5zgcx0gcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHiBwgcoDIASIHrJdlWe77IVj9U38ASmkkHj1ymLYAAAAASUVORK5CYII=" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">attention_mask [2 × 8] · torch.int64</div><div style="font-size:11px;color:#475569">attention_mask [2 × 8] → heatmap (pooled 2×8, range [1, 1])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAAATFJREFUeJzt0cEJAkEQRcFZ2VxMxnBNxlyEFoMYVnxVhz42H94xM7P4a+f3PM/71TvY5PF+rduu5/wOkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDhA5QOQAkQNEDjhmZq4ewdrqA5xqC9XVvWpVAAAAAElFTkSuQmCC" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div><div style="font-size:13px;font-weight:bold;color:#0f172a;margin:14px 0 8px 0">Per-layer outputs</div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">Embedding: wte output [2 × 8 × 768] · torch.float32</div><div style="font-size:11px;color:#475569">Embedding: wte dim 0: 2 slices</div><div style="display:flex;flex-wrap:wrap;gap:10px"><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav1')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[0]</div></div><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav2')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[1]</div></div></div><div id="tnav1" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">Embedding: wte[0] [8 × 768] → heatmap (pooled 8×48, range [-0.084, 0.079])</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABuCAYAAAADKbxqAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAJOgAACToB8GSSSgAACItJREFUeJztnWlsVOcVhu+MZ8aDbezxGDu2sTHexi62CbVNMEsgZglYIUCVlJA0TauoSdoKNW2qKGmTRiKNlG5Km0VZlFVZlA1lQQFUEUIwkEBcU0ODjc1gewzxgmewTcaexbNU9xw4B4nfVaWc8/zgtd47883c+3Lnxz0657Mkk8mkoXynsZn/hHa/SMbXZTeDBkLp5JVmDIP2jBeSl5MWAp2IpJJXk3EaNO9UK+iJ8h/SserWJ0DDi9aR5wiNg1oScfKCriLQPqOSvNpvD4J+5Wzm75T+zRUn0zVRAnrslIW8WxoHQGeG/eRtP7MQtHgWf27vUArooooL5I1M4jVYvudXoKmLl/GxIlwjYjjJKxzvBO2eeQ157f0u0J9cwPM3mZ47D/T2l0vJe8PzPOjghvvJGwq5QXOdE+RlGnjN+jbcwtdix7ugeb4j5HlL1oLWVeYb1iuulPKdQ0MWgIYsAA1ZABqyADRkAWjIAtCQBaAhC0BDFoCGLAANWUqBIpk2kwxPsA10V2g1eeFpLEwEQ/gQ3+RfnViY+PFSLhTkde0HTQbxIX/C4EJBa+MjoM2+l8iLdJ8E3Tr+IHkbbsgHXePcR15fdgPo6DkuhiwwsGjSbbuavJVdfwP1z+b18oc7QMdyPeSVXjUN2uWD0wfuHsT39FX/hrxy1xRoyuobQXuyGvmY/zBodM8n5LX/4O+g8yNHyZsowPdMzOHiSsiO13vT5gryrGmrQK8KesnrTSwB9YZyyavJiYA2vryNvEHrDFDfC2+Sl/PYgktXQO9kCejPtQA0ZAFoyALQkAWgIQtAQxaAhiwADVkAGrIANGQBaMgC0JAFAGWYQEEdGaciZaC+Xm6R2lq0E9Sbj1URk+f+ii0hty7B15u8k34P6JbEs6B51hE6VuLAylTsjI8/fNG1oNsKsdoD7xnZAfr71pXk3dmClZfrM7BdxsQewvVmu7kK5l+4AXReEltJTCzDUdDskS7yMtxzQcuL+P94SuZ80E+78si7raId9EAKVuRSw9xWUxnHSlZ6zffIy7SHQY9FsWpmMh3Dz3D5sGplMlS1GbSmkNtfphJYfcvq/pLX8+A6jrQYeZNxbN2JHdxLXlETXp/4iu+T90oPns+9VXoni0B/rgWgIQtAQxaAhiwADVkAGrIANGQBaMgC0JAFoCELQEOWUqD4Jo6zs0wWH/8H6GQVz5MKpheDVh1/g7yd2/AB+H8i2eRtHvgj6FMZD4G2GKN0LCuKhYRDSx4lr377z0ELln9L3mjpYtDmxTxHrGLv46BfLcNWG5OGQ78DzWnih/cJB7aLPNtRzie4HIsLJe8/TF71RjyfY45LrSSG8YeTm0DbPuUCwd2/xQJL9ygWCtxZ3FbjL8JZXDN2fszr5s4GfSuMs9BMvjiIayQ23kXe6R5cZ2U1tvqYpO/5ADTcxO1J8xLHQJNJvhcde7eD2ufOIe/LbCzMVK+pJm+9re/iX2V6J0tAf64FoCELQEMWgIYsAA1ZABqyADRkAWjIAtCQBaAhC0BDFoCGLACLuWXQ8//klpilZVg1yUlwi8uOfqw43THyGHntDTjULBSzk9c0/TkuehhbOALrfkbH3GO400y/q568gghWSuzRIHmn0/F4zen3yfN5WnBdC3/P2cPYwmIkE+QN5GMFy2pctjtNPAN0KuYgrzh1EPTDTh6W5rDhYLmGUt5NJs+BVbSC9g9BD1ThrjImZwOOK1pdsmxYTRu9rDLXPYTVtE353CZzJIoD3BIJHmZ33Rc4LG5yza383R24m0w4yTvWlB/FgWzxsTHyOldgxbAyjIPpTDpsi0Cba9P0TpaA/lwLQEMWgIYsAA1ZABqyADRkAWjIAtCQBaAhC0BDFoCGLADo11hWzu0aTgvOorJHQvyii5vIRGuxAGBSZusFdQ/9m7yxYmw7ybTig3fvFLdyNE3j3K9KL87pMoll4+yq/fZ15PWewhYSf9FP+bMsQ6C+SXy9SfEkzuqyhPl7FnU8CZoI4zmYBG/EIskZa8kVJz8riwsE2RnYbtMX4J11Flx4BzRcgfOxjpzg3XTW1uPnu+xc0GgbxPN1OrhoUlUwCRpIxRYak/4BPMdmD54XcM0KkBlTAbJe6sCdcuoq+WUF3bjbzOSWX5NXd2YX/pHglqH6bJwzZhjX650sAf25FoCGLAANWQAasgA0ZAFoyALQkAWgIQtAQxaAhiwADVkAGrIAoBzy0BNcSXngyI9Are9hBcak/vFloAf/gm0wJtedx8rHn4duI+/+vm2gllpsdQkEuTXlbB4OPCsJ8RqhHTh4bNW84+StsmHbzWHbVvLsSdwRJhTlYWmXiPvP0d/n194J+u5xLtvEcd6ZsbSGK1OZQaz+7Gvldpa7bk4FPTmAbTUmPbU4wK30fBtoChehjKpdeK5tq/9E3vx8bC3KMriFZSheADqVSCPvjhzcnWfUwsPVpp2ZoM4JrkxNTOB5u2dwVStlPe5E4/b3kBdLw/em9HCbjMN/sc2pQatQItCfawFoyALQkAWgIQtAQxaAhiwADVkAGrIANGQBaMgC0JAFAE/87/sl7q5i4roP21gOncUH6yY33b4G9OgYFwj2um4A/UUDt8nEdmGhw5qKs6vGxrkNZU70AGhw32fkzVyJW9p/XYy7oVxO3ds8M2t/ywugTa4T5PVkrQf1WHfzelNYrGj0cEuMdxhnYFVZOtlz4lyyFde6+EJYse0lN5u/szuJc7zGX38N9N4t3JJz4Wps46lM6SevLYCFkfX+j8jb7bgH9KZCnuN1bhbuRLPHW0re5nycLXbYvZG8lqWoC72vkvd5Ca6X93AzeYXPPA2a7iHL+MyGs8/M1fROFoCGLAANWQAasgA0ZAFoyALQkAWgIQtAQxaAhiwADVkAGrIANGQpu8n8v7+EYvxP+S+3fja+QstdZAAAAABJRU5ErkJggg==" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div><div id="tnav2" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">Embedding: wte[1] [8 × 768] → heatmap (pooled 8×48, range [-0.086, 0.11])</div><img src="data:image/png;base64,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" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">Embedding: wpe output [1 × 8 × 768] · torch.float32</div><div style="font-size:11px;color:#475569">Embedding: wpe dim 0: 1 slices</div><div style="display:flex;flex-wrap:wrap;gap:10px"><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav3')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[0]</div></div></div><div id="tnav3" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">Embedding: wpe[0] [8 × 768] → heatmap (pooled 8×48, range [-0.36, 0.32])</div><img src="data:image/png;base64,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" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">Dropout: drop output [2 × 8 × 768] · torch.float32</div><div style="font-size:11px;color:#475569">Dropout: drop dim 0: 2 slices</div><div style="display:flex;flex-wrap:wrap;gap:10px"><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav4')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[0]</div></div><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav5')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[1]</div></div></div><div id="tnav4" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">Dropout: drop[0] [8 × 768] → heatmap (pooled 8×48, range [-0.37, 0.31])</div><img src="data:image/png;base64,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" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div><div id="tnav5" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">Dropout: drop[1] [8 × 768] → heatmap (pooled 8×48, range [-0.36, 0.32])</div><img src="data:image/png;base64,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" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">LayerNorm: h.0.ln_1 output [2 × 8 × 768] · torch.float32</div><div style="font-size:11px;color:#475569">LayerNorm: h.0.ln_1 dim 0: 2 slices</div><div style="display:flex;flex-wrap:wrap;gap:10px"><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav6')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[0]</div></div><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav7')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[1]</div></div></div><div id="tnav6" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">LayerNorm: h.0.ln_1[0] [8 × 768] → heatmap (pooled 8×48, range [-0.077, 0.078])</div><img src="data:image/png;base64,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" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div><div id="tnav7" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">LayerNorm: h.0.ln_1[1] [8 × 768] → heatmap (pooled 8×48, range [-0.096, 0.075])</div><img src="data:image/png;base64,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" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div></div><div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 12px 0;background:white"><div style="font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:6px">Block ×12 output [2 × 8 × 2304] · torch.float32</div><div style="font-size:11px;color:#475569">Block ×12 dim 0: 2 slices</div><div style="display:flex;flex-wrap:wrap;gap:10px"><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav8')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[0]</div></div><div style="text-align:center;cursor:pointer" onclick="tnavToggle('tnav9')"><svg width="56" height="62" viewBox="0 0 56 62"><polygon points="6,22 14,12 46,12 38,22" fill="#94a3b8" stroke="#334155"/><polygon points="38,22 46,12 46,44 38,54" fill="#475569" stroke="#334155"/><rect x="6" y="22" width="32" height="32" fill="#64748b" stroke="#334155" stroke-width="1.5"/></svg><div style="font-size:11px;color:#475569">[1]</div></div></div><div id="tnav8" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">Block ×12[0] [8 × 2304] → heatmap (pooled 8×48, range [-0.68, 0.69])</div><img src="data:image/png;base64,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" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div><div id="tnav9" style="display:none;margin:6px 0 6px 12px;padding-left:12px;border-left:2px solid #e2e8f0"><div style="font-size:11px;color:#475569">Block ×12[1] [8 × 2304] → heatmap (pooled 8×48, range [-0.93, 0.63])</div><img src="data:image/png;base64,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" alt="heatmap" style="max-width:100%;image-rendering:pixelated"/></div></div>
+</div>
+<script>
+function tnavToggle(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = el.style.display === 'none' ? '' : 'none';
+}
+const expanded = {};
+document.querySelectorAll('g.block').forEach(g => {
+  const nid = g.dataset.nid;
+  expanded[nid] = false;
+  g.style.cursor = 'pointer';
+  g.addEventListener('dblclick', () => setBlock(nid, !expanded[nid]));
+});
+function setBlock(nid, exp) {
+  expanded[nid] = exp;
+  document.querySelectorAll(`[data-parent="${nid}"]`).forEach(el => {
+    el.style.display = exp ? '' : 'none';
+  });
+  document.querySelectorAll(`[data-nid="${nid}"]`).forEach(el => {
+    if (el.classList.contains('block')) el.style.display = exp ? 'none' : '';
+    else el.style.display = exp ? 'none' : '';
+  });
+  refreshHeight();
+}
+const svgEl = document.querySelector('svg');
+const zoomRoot = document.getElementById('zoomRoot');
+const zoomVal = document.getElementById('zoomVal');
+let zoom = 1, baseH = 700;
+const BASE_W = 1000;
+function applyZoom() {
+  zoomRoot.setAttribute('transform', 'scale(' + zoom + ')');
+  svgEl.setAttribute('width', Math.round(BASE_W * zoom));
+  svgEl.setAttribute('height', Math.round(baseH * zoom));
+  svgEl.setAttribute('viewBox', '0 0 ' + BASE_W + ' ' + baseH);
+  zoomVal.textContent = Math.round(zoom * 100) + '%';
+}
+document.getElementById('zoom').oninput = e => {
+  zoom = parseFloat(e.target.value);
+  applyZoom();
+};
+function refreshHeight() {
+  baseH = 700;
+  document.querySelectorAll('g.dock').forEach(g => {
+    if (g.style.display !== 'none') baseH = Math.max(baseH, +g.dataset.bottom);
+  });
+  applyZoom();
+}
+refreshHeight();
+document.getElementById('expAll').onclick = () =>
+  document.querySelectorAll('g.block').forEach(g => setBlock(g.dataset.nid, true));
+document.getElementById('colAll').onclick = () =>
+  document.querySelectorAll('g.block').forEach(g => setBlock(g.dataset.nid, false));
+</script>
+</body></html>

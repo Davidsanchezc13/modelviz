@@ -15,8 +15,6 @@ Run from the repo root with the venv python:
 import argparse
 import os
 
-os.environ.setdefault("HF_HUB_OFFLINE", "1")
-
 import torch
 
 from modelviz import LiveDashboard, TrainingTracer

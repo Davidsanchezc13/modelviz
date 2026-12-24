@@ -154,16 +154,18 @@ class HtmlReport:
     def __init__(self, model: nn.Module,
                  title: str | None = None,
                  collapse_repeats: int | None = None,
-                 example_inputs=None):
+                 example_inputs=None, id_prefix: str = ""):
         self.model = model
         self.title = title
         self.collapse_repeats = collapse_repeats
         self.example_inputs = example_inputs
+        self.id_prefix = id_prefix
 
     def build(self) -> str:
         """Compose the full self-contained HTML page and return it."""
         return _build_html_page(self.model, self.title,
-                                self.collapse_repeats, self.example_inputs)
+                                self.collapse_repeats, self.example_inputs,
+                                self.id_prefix)
 
     def write(self, save_path: str = "modelviz_graph.html") -> str:
         """Write the built page to disk. Returns the absolute file path."""
@@ -174,9 +176,17 @@ class HtmlReport:
 
 
 def _build_html_page(model, title, collapse_repeats,
-                     example_inputs) -> str:
-    """Compose the interactive graph page (module-level worker)."""
+                     example_inputs, id_prefix: str = "") -> str:
+    """Compose the interactive graph page (module-level worker).
+
+    ``id_prefix`` namespaces the toolbar IDs and scopes the SVG
+    selectors so the page can be embedded inside another page
+    (the live dashboard embeds it with prefix ``"arch-"``).
+    """
     from .internals import expand_middle
+
+    P = id_prefix
+    S = f"#{P}section " if P else ""
 
     base = trace_model(model, example_inputs,
                        collapse_repeats)  # simple graph + meta
@@ -471,19 +481,19 @@ def _build_html_page(model, title, collapse_repeats,
 <div style="padding:12px 20px">
 <h2 style="margin:4px 0">{_html.escape(title)}</h2>
 <p style="color:#475569;margin:4px 0">{_html.escape(hint)}</p>
-<button id="expAll">Expand all</button>
-<button id="colAll">Collapse all</button>
+<button id="{P}expAll">Expand all</button>
+<button id="{P}colAll">Collapse all</button>
 <label style="margin-left:16px;color:#475569">Zoom
-<input type="range" id="zoom" min="0.4" max="2.5" step="0.05" value="1"
+<input type="range" id="{P}zoom" min="0.4" max="2.5" step="0.05" value="1"
 style="vertical-align:middle;width:180px"></label>
-<span id="zoomVal">100%</span>
+<span id="{P}zoomVal">100%</span>
 </div>
 <div style="overflow:auto;max-height:82vh;border:1px solid #e2e8f0">
 <svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="background:white;max-width:none">
 <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4"
 orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#334155"
 stroke-width="1.5"/></marker></defs>
-<g id="zoomRoot">
+<g id="{P}zoomRoot">
 {svg}
 </g>
 </svg>
@@ -516,7 +526,7 @@ function tnavToggle(id) {{
   if (el) el.style.display = el.style.display === 'none' ? '' : 'none';
 }}
 const expanded = {{}};
-document.querySelectorAll('g.block').forEach(g => {{
+document.querySelectorAll('{S}g.block').forEach(g => {{
   const nid = g.dataset.nid;
   expanded[nid] = {state_js};
   g.style.cursor = 'pointer';
@@ -533,9 +543,9 @@ function setBlock(nid, exp) {{
   }});
   refreshHeight();
 }}
-const svgEl = document.querySelector('svg');
-const zoomRoot = document.getElementById('zoomRoot');
-const zoomVal = document.getElementById('zoomVal');
+const svgEl = document.querySelector('{S}svg');
+const zoomRoot = document.getElementById('{P}zoomRoot');
+const zoomVal = document.getElementById('{P}zoomVal');
 let zoom = 1, baseH = {H};
 const BASE_W = {W};
 function applyZoom() {{
@@ -545,22 +555,22 @@ function applyZoom() {{
   svgEl.setAttribute('viewBox', '0 0 ' + BASE_W + ' ' + baseH);
   zoomVal.textContent = Math.round(zoom * 100) + '%';
 }}
-document.getElementById('zoom').oninput = e => {{
+document.getElementById('{P}zoom').oninput = e => {{
   zoom = parseFloat(e.target.value);
   applyZoom();
 }};
 function refreshHeight() {{
   baseH = {H};
-  document.querySelectorAll('g.dock').forEach(g => {{
+  document.querySelectorAll('{S}g.dock').forEach(g => {{
     if (g.style.display !== 'none') baseH = Math.max(baseH, +g.dataset.bottom);
   }});
   applyZoom();
 }}
 refreshHeight();
-document.getElementById('expAll').onclick = () =>
-  document.querySelectorAll('g.block').forEach(g => setBlock(g.dataset.nid, true));
-document.getElementById('colAll').onclick = () =>
-  document.querySelectorAll('g.block').forEach(g => setBlock(g.dataset.nid, false));
+document.getElementById('{P}expAll').onclick = () =>
+  document.querySelectorAll('{S}g.block').forEach(g => setBlock(g.dataset.nid, true));
+document.getElementById('{P}colAll').onclick = () =>
+  document.querySelectorAll('{S}g.block').forEach(g => setBlock(g.dataset.nid, false));
 </script>
 </body></html>"""
     return page

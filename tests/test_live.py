@@ -96,9 +96,12 @@ def test_arch_route_serves_interactive_graph():
             page = r.read().decode("utf-8")
         assert "Tensor visualizer" in page  # probe batch -> per-layer cards
         assert "dblclick" in page
-        # index links to it
-        with urllib.request.urlopen(dash.url, timeout=10) as r:
-            assert 'href="arch"' in r.read().decode("utf-8")
+        # index embeds the same architecture section, namespaced
+        with urllib.request.urlopen(dash.url, timeout=60) as r:
+            index = r.read().decode("utf-8")
+        assert "Model architecture" in index
+        assert 'id="arch-zoom"' in index
+        assert "Tensor visualizer" in index
     finally:
         dash.stop()
 

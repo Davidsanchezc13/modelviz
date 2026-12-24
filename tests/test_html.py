@@ -158,6 +158,19 @@ def test_html_tensor_visualizer_panel(tmp_path):
     assert "example_inputs" in bare  # guidance note without probe inputs
 
 
+def test_html_report_id_prefix_namespaces_for_embedding():
+    from modelviz.html import HtmlReport
+
+    model = nn.Sequential(nn.Linear(8, 16), nn.ReLU(), nn.Linear(16, 4))
+    plain = HtmlReport(model).build()
+    assert 'id="zoom"' in plain and "getElementById('zoom')" in plain
+    namespaced = HtmlReport(model, id_prefix="arch-").build()
+    for needle in ('id="arch-zoom"', "getElementById('arch-zoom')",
+                   '#arch-section svg', '#arch-section g.block'):
+        assert needle in namespaced, needle
+    assert 'id="zoom"' not in namespaced  # no unprefixed toolbar id left
+
+
 def test_html_tensor_visualizer_per_layer_outputs(tmp_path):
     import torch
 

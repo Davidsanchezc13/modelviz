@@ -118,8 +118,9 @@ class LiveDashboard:
                     self._send(json.dumps(snap).encode("utf-8"),
                                "application/json")
                 elif self.path in ("/", "/index.html"):
-                    self._send(_live_page(tracer).encode("utf-8"),
-                               "text/html; charset=utf-8")
+                    self._send(_live_page(
+                        tracer, dashboard.arch_section()).encode("utf-8"),
+                        "text/html; charset=utf-8")
                 elif self.path == "/arch":
                     self._send(dashboard.arch_page().encode("utf-8"),
                                "text/html; charset=utf-8")
@@ -164,12 +165,31 @@ class LiveDashboard:
             try:
                 self._arch_page = HtmlReport(
                     self.tracer.model,
-                    example_inputs=self.tracer.probe_inputs).build()
+                    example_inputs=self.tracer.probe_inputs,
+                    id_prefix="arch-").build()
             except Exception as e:
                 self._arch_page = (
                     "<html><body><p>architecture unavailable: "
                     f"{e}</p></body></html>")
         return self._arch_page
+
+    def arch_section(self) -> str:
+        """Architecture graph embedded in the live page (cached).
+
+        Same content as :meth:`arch_page`, namespaced so its toolbar
+        and zoom drive only its own SVG. Snapshot from server start.
+        """
+        import re
+
+        page = self.arch_page()
+        m = re.search(r"<body[^>]*>(.*)</body>", page, re.S)
+        if not m:
+            return ('<p style="color:#94a3b8">architecture unavailable</p>')
+        return (f'<div id="arch-section">'
+                f'<div style="padding:12px 20px">'
+                f'<h3 style="margin:4px 0">Model architecture '
+                f'(snapshot at server start)</h3></div>'
+                f"{m.group(1)}</div>")
 
     def serve(self, public: bool = False) -> str:
         """Start serving; with ``public=True`` also open an ngrok tunnel.
@@ -221,7 +241,7 @@ class LiveDashboard:
         return False
 
 
-def _live_page(tracer) -> str:
+def _live_page(tracer, arch_section: str = "") -> str:
     """Polling dashboard page; dynamic content arrives via /data.json."""
     import html as _html
 
@@ -233,12 +253,9 @@ def _live_page(tracer) -> str:
 <h2 style="margin:4px 0">__TITLE__ <span id="live-dot"
 style="color:#16a34a;font-size:14px">● live</span></h2>
 <p style="color:#475569;margin:4px 0" id="status">connecting…</p>
-<div style="margin:6px 0"><a href="arch" target="_blank"
-style="display:inline-block;background:#0f172a;color:white;font-size:13px;
-font-weight:bold;border-radius:10px;padding:8px 16px;text-decoration:none">
-Open model architecture (blocks, histograms, tensor visualizer)</a></div>
 <div id="config" style="display:flex;flex-wrap:wrap;gap:12px"></div>
 </div>
+__ARCH__
 <div style="padding:12px 20px"><h3 style="margin:4px 0">Loss and eval</h3></div>
 <div style="padding:0 20px 8px 20px;display:flex;flex-wrap:wrap;gap:16px">
 <div style="background:white;border:1px solid #e2e8f0;border-radius:10px;padding:10px">
@@ -402,7 +419,8 @@ setInterval(tick, POLL);
 </script>
 </body></html>"""
     return tpl.replace("__TITLE__", _html.escape(title)).replace(
-        "__POLL__", str(tracer_poll_ms(tracer)))
+        "__POLL__", str(tracer_poll_ms(tracer))).replace(
+        "__ARCH__", arch_section)
 
 
 def tracer_poll_ms(tracer) -> int:

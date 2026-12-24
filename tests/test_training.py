@@ -2,6 +2,7 @@
 import json
 import re
 
+import pytest
 import torch
 import torch.nn as nn
 
@@ -91,6 +92,43 @@ def test_tracer_manual_mode_and_options_clipping():
     page = tr2.report()
     assert "No optimizer attached" in page
     assert "No snapshots yet" in page
+
+
+def test_qwen_style_causal_lm_tracing():
+    transformers = pytest.importorskip("transformers")
+    import json
+
+    from test_qwen import _tiny_qwen
+
+    torch.manual_seed(0)
+    model = _tiny_qwen().train()
+    model.config.use_cache = False
+    opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+    track = ["model.embed_tokens",
+             "model.layers.1.self_attn.q_proj", "lm_head"]
+    tr = TrainingTracer(model, every_n_steps=1, track=track)
+    batch = {"input_ids": torch.randint(0, 256, (2, 8)),
+             "attention_mask": torch.ones(2, 8, dtype=torch.long)}
+    tr.track_activations(dict(batch), every_n_steps=1)
+    tr.attach(opt)
+    crit = torch.nn.CrossEntropyLoss()
+    for _ in range(3):
+        opt.zero_grad()
+        out = model(**batch)
+        loss = crit(out.logits[:, :-1].reshape(-1, out.logits.size(-1)),
+                    batch["input_ids"][:, 1:].reshape(-1))
+        loss.backward()
+        opt.step()
+        tr.record(train_loss=loss.detach())
+    tr.detach()
+    assert tr.updates == 3
+    assert set(tr.weight_snaps) == set(track)
+    assert all(len(v) == 3 for v in tr.weight_snaps.values())
+    assert all(len(v) == 4 for v in tr.activations.values())  # step 0 + 3
+    snap = tr.live_snapshot()
+    assert snap["activation_every"] == 1
+    json.dumps(snap)
+    assert set(snap["ridges"]) == set(track)
 
 
 def test_training_report_panels_and_ridge_data(tmp_path):

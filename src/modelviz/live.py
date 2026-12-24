@@ -263,7 +263,7 @@ __ARCH__
 <div style="background:white;border:1px solid #e2e8f0;border-radius:10px;padding:10px">
 <svg id="eval-svg" width="520" height="220" style="max-width:100%"></svg></div>
 </div>
-<div style="padding:12px 20px"><h3 style="margin:4px 0">Layer activations (probe batch, every capture)</h3>
+<div style="padding:12px 20px"><h3 style="margin:4px 0">Layer activations <span id="act-sched" style="font-weight:normal;color:#64748b;font-size:12px"></span></h3>
 <p style="color:#475569;margin:4px 0">How each block transforms the same input
 as training progresses — cooler blues are negative, reds positive.</p></div>
 <div style="padding:0 20px 20px 20px" id="acts"></div>
@@ -311,6 +311,7 @@ function drawRidge(canvas, D) {
   };
   ctx.clearRect(0,0,W,H);
   ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif';
+  ctx.textAlign = 'left';
   const st = D.steps;
   ctx.fillText('update ' + st[0] + (nR > 1 ? ' → ' + st[st.length-1] : ''), 8, 14);
   rows.forEach(({r, j}) => {
@@ -322,6 +323,37 @@ function drawRidge(canvas, D) {
     ctx.fillStyle = jet(j / Math.max(nR-1,1)); ctx.globalAlpha = 0.85; ctx.fill();
     ctx.globalAlpha = 1; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1; ctx.stroke();
   });
+  // axes: X = value range, Y = update, Z = peak-normalized density
+  ctx.globalAlpha = 1; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+  ctx.fillStyle = '#475569'; ctx.font = '10px sans-serif';
+  ctx.textAlign = 'center';
+  const axis = (a, b) => {
+    const [x0, y0] = proj(a[0], a[1], a[2]), [x1, y1] = proj(b[0], b[1], b[2]);
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+  };
+  axis([0,0,0], [1,0,0]); axis([0,0,0], [0,1,0]); axis([0,0,0], [0,0,1]);
+  [0, 0.25, 0.5, 0.75, 1].forEach(t => {
+    const [sx, sy] = proj(t, 0, 0);
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy + 4); ctx.stroke();
+    ctx.fillText((D.lo + t * (D.hi - D.lo)).toFixed(2), sx, sy + 15);
+  });
+  const midX = proj(0.5, 0, 0);
+  ctx.fillText('value', midX[0], midX[1] + 27);
+  const yTicks = nR > 1 ? [[0, st[0]], [0.5, st[(nR - 1) >> 1]], [1, st[nR - 1]]] : [[0.5, st[0]]];
+  yTicks.forEach(([y, s]) => {
+    const [sx, sy] = proj(0, y, 0);
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 4, sy); ctx.stroke();
+    ctx.fillText('upd ' + s, sx - 8, sy + 3);
+  });
+  const yEnd = proj(0, 1, 0);
+  ctx.fillText('update', yEnd[0] - 8, yEnd[1] - 8);
+  [0, 0.5, 1].forEach(z => {
+    const [sx, sy] = proj(0, 0, z);
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + 4, sy); ctx.stroke();
+    ctx.fillText(z === 1 ? 'peak' : ('' + z), sx + 8, sy + 3);
+  });
+  const zEnd = proj(0, 0, 1);
+  ctx.fillText('density', zEnd[0] + 8, zEnd[1] - 6);
   canvas._D = D;
 }
 let ridgeDrag = null;
@@ -367,6 +399,10 @@ async function tick() {
   document.getElementById('status').textContent =
     'update ' + d.updates + ' · optimizer ' + (d.optimizer || 'none')
     + ' · train pts ' + d.train_loss.length + ' · eval pts ' + d.eval_scores.length;
+  document.getElementById('act-sched').textContent =
+    d.activation_every > 0
+      ? '(probe batch, re-captured every ' + d.activation_every + ' updates)'
+      : '(probe batch — activation tracking off)';
   lineChart('loss-svg', d.train_loss, '#b91c1c', 'train loss');
   lineChart('eval-svg', d.eval_scores, '#15803d', 'eval score');
   const cfg = document.getElementById('config');

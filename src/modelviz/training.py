@@ -338,6 +338,7 @@ class TrainingTracer:
                 "train_loss": [[s, v] for s, v in tl],
                 "eval_scores": [[s, v] for s, v in ev],
                 "lr_history": [[s, v] for s, v in lr],
+                "activation_every": self.activation_every,
                 "ridges": ridges, "activations": acts,
                 "optimizer": type(opt).__name__ if opt else None,
                 "param_groups": groups,
@@ -623,11 +624,7 @@ function drawRidge(canvas) {{
   ctx.strokeStyle = '#cbd5e1';
   ctx.fillStyle = '#64748b';
   ctx.font = '11px sans-serif';
-  const lo = D.lo, hi = D.hi;
-  [[0, lo.toFixed(2)], [0.5, ((lo + hi) / 2).toFixed(2)], [1, hi.toFixed(2)]].forEach(([x, s]) => {{
-    const [sx, sy] = proj(x, 0, 0);
-    ctx.fillText(s, sx - 12, sy + 16);
-  }});
+  ctx.textAlign = 'left';
   const st = D.steps;
   const yLab = nR > 1 ? ('update ' + st[0] + ' → ' + st[st.length - 1]) : ('update ' + st[0]);
   ctx.fillText(yLab, 8, 14);
@@ -655,6 +652,55 @@ function drawRidge(canvas) {{
     ctx.lineWidth = 1;
     ctx.stroke();
   }});
+  // axes: X = value range, Y = update, Z = peak-normalized density
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 1.5;
+  ctx.fillStyle = '#475569';
+  ctx.font = '10px sans-serif';
+  ctx.textAlign = 'center';
+  const axis = (a, b) => {{
+    const [x0, y0] = proj(a[0], a[1], a[2]);
+    const [x1, y1] = proj(b[0], b[1], b[2]);
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+  }};
+  axis([0, 0, 0], [1, 0, 0]);
+  axis([0, 0, 0], [0, 1, 0]);
+  axis([0, 0, 0], [0, 0, 1]);
+  [0, 0.25, 0.5, 0.75, 1].forEach(t => {{
+    const [sx, sy] = proj(t, 0, 0);
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(sx, sy + 4);
+    ctx.stroke();
+    ctx.fillText((D.lo + t * (D.hi - D.lo)).toFixed(2), sx, sy + 15);
+  }});
+  const midX = proj(0.5, 0, 0);
+  ctx.fillText('value', midX[0], midX[1] + 27);
+  const yTicks = nR > 1 ? [[0, st[0]], [0.5, st[(nR - 1) >> 1]], [1, st[nR - 1]]] : [[0.5, st[0]]];
+  yTicks.forEach(([yy, ss]) => {{
+    const [sx, sy] = proj(0, yy, 0);
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(sx - 4, sy);
+    ctx.stroke();
+    ctx.fillText('upd ' + ss, sx - 8, sy + 3);
+  }});
+  const yEnd = proj(0, 1, 0);
+  ctx.fillText('update', yEnd[0] - 8, yEnd[1] - 8);
+  [0, 0.5, 1].forEach(z => {{
+    const [sx, sy] = proj(0, 0, z);
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(sx + 4, sy);
+    ctx.stroke();
+    ctx.fillText(z === 1 ? 'peak' : ('' + z), sx + 8, sy + 3);
+  }});
+  const zEnd = proj(0, 0, 1);
+  ctx.fillText('density', zEnd[0] + 8, zEnd[1] - 6);
 }}
 document.querySelectorAll('canvas[data-ridge]').forEach(canvas => {{
   drawRidge(canvas);

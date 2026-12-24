@@ -77,6 +77,7 @@ def test_live_dashboard_serves_snapshot():
         assert len(d["train_loss"]) == 3
         assert set(d["activations"])  # step-0 capture present
         assert d["optimizer"] == "SGD"
+        assert d["activation_every"] == 10  # tensor viewer refresh schedule
         with urllib.request.urlopen(base, timeout=5) as r:
             page = r.read().decode("utf-8")
         assert "data.json" in page and "drawHeat" in page
@@ -147,6 +148,9 @@ def test_live_page_delegates_ridge_drag():
     assert "document.addEventListener('mousedown'" in page
     assert "closest('canvas[data-ridge]')" in page
     assert "cv.dataset.ridge = key" in page
+    for needle in ("'value'", "'update'", "'density'", "'peak'",
+                   "act-sched", "activation_every"):
+        assert needle in page, needle
 
 
 def test_ngrok_missing_raises_with_hint(monkeypatch):

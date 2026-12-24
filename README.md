@@ -163,6 +163,19 @@ collapse_repeats).trace()`, `HtmlReport(model, ...).build() / .write()`,
 `FigureRenderer(model, ...).render() / .save()`, and
 `TrainingReport(tracer).build()`.
 
+## Fine-tuning demo (Qwen3-0.6B)
+
+`examples/qwen_finetune_demo.py` fine-tunes Qwen3-0.6B (causal LM) on a
+tiny inline instruction set — slow enough to watch training advance:
+`.venv/Scripts/python.exe examples/qwen_finetune_demo.py` (add
+`--public` for the ngrok tunnel). It tracks a spread of blocks
+(embeddings, early/mid/late attention + MLP, norm, LM head), re-captures
+the probe-batch activations every `--activation-every` updates (shown
+live in the tensor viewer with its refresh schedule), and draws the
+stacked weight/gradient ridges with x (value), y (update), z (density)
+axes. Covered by `test_qwen_style_causal_lm_tracing`, which runs the
+same loop on a tiny 2-layer Qwen3 config.
+
 ## Live training dashboard (local + ngrok)
 
 `LiveDashboard` serves the tracer over HTTP while training runs — the
